@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/quote-form",
+	"version": "0.5.0",
+	"title": "Trip quote form",
+	"category": "xdj",
+	"icon": "calculator",
+	"description": "Free quote request form with a live price estimate for one destination (requests are saved in Inquiries). Same as the [xdj_quote_form] shortcode.",
+	"keywords": [ "quote", "trip", "form", "estimate" ],
+	"textdomain": "xdj",
+	"attributes": {
+		"destination": { "type": "integer", "default": 0 }
+	},
+	"supports": { "html": false, "multiple": false },
+	"example": { "attributes": {} },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor"
+}

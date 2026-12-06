@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/home-hero",
+	"version": "0.5.0",
+	"title": "Home hero (featured story)",
+	"category": "xdj",
+	"icon": "cover-image",
+	"description": "The big opening of the home page: the featured story (newest sticky post) with its photo. Click the small label or the button text to change them, click the photo to replace it.",
+	"keywords": [ "hero", "featured", "sticky", "home" ],
+	"textdomain": "xdj",
+	"attributes": {
+		"label": { "type": "string", "default": "Featured" },
+		"buttonText": { "type": "string", "default": "Read the story" },
+		"imageId": { "type": "integer", "default": 0 },
+		"priority": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "multiple": false, "reusable": false },
+	"example": { "attributes": { "label": "Featured", "buttonText": "Read the story" } },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor"
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/trip-info-box",
+	"version": "0.5.0",
+	"title": "Trip info box",
+	"category": "xdj",
+	"icon": "info-outline",
+	"description": "A \"Trip at a glance\" box for stories: best time to go, trip length, daily budget, how to get there. Click any text to change it; add a line with the + button, remove or move one with its toolbar.",
+	"keywords": [ "trip", "facts", "budget", "glance" ],
+	"textdomain": "xdj",
+	"attributes": {
+		"title": { "type": "string", "default": "Trip at a glance" },
+		"note": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"example": {
+		"attributes": { "title": "Trip at a glance", "note": "Prices checked at the time of writing and given in US dollars." },
+		"innerBlocks": [
+			{ "name": "xdj/trip-fact", "attributes": { "label": "Best time", "value": "October to April" } },
+			{ "name": "xdj/trip-fact", "attributes": { "label": "How long", "value": "3 days" } },
+			{ "name": "xdj/trip-fact", "attributes": { "label": "Daily budget", "value": "From $45 per person" } }
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor",
+	"style": [ "wp-block-group", "wp-block-heading", "wp-block-list", "wp-block-paragraph" ]
+}

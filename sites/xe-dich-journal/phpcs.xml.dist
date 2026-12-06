@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="Xe Dich Journal">
+	<description>WordPress Coding Standards for the xdj-child theme and the xdj-core plugin.</description>
+
+	<file>wp-content/themes/xdj-child</file>
+	<file>wp-content/plugins/xdj-core</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*.min.css</exclude-pattern>
+	<exclude-pattern>*.min.js</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- PHP 8.2 (LocalWP binary), WordPress 6.5+ (plugin header "Requires at least"). -->
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="xdj"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="xdj_"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

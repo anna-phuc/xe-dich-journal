@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/contact-form",
+	"version": "0.5.0",
+	"title": "Contact form",
+	"category": "xdj",
+	"icon": "feedback",
+	"description": "Contact form with name, email, topic and message (messages are saved in Inquiries). Same as the [xdj_contact_form] shortcode.",
+	"keywords": [ "contact", "message", "form" ],
+	"textdomain": "xdj",
+	"attributes": {},
+	"supports": { "html": false, "multiple": false },
+	"example": { "attributes": {} },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor"
+}

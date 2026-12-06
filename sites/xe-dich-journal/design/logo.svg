@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="Xê Dịch Journal">
+  <title>Xê Dịch Journal</title>
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path d="M6 10 30 38" stroke="#24211E"/>
+    <path d="M30 10 6 38" stroke="#B1471F"/>
+  </g>
+  <circle cx="18" cy="24" r="2.6" fill="#FAF7F0"/>
+  <text x="44" y="30" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#24211E" letter-spacing="-0.2">Xê Dịch</text>
+  <text x="143" y="30" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="25" font-weight="400" font-style="italic" fill="#B1471F">Journal</text>
+</svg>

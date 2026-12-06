@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/destination-regions",
+	"version": "0.5.0",
+	"title": "Destinations by region",
+	"category": "xdj",
+	"icon": "location-alt",
+	"description": "Every published destination grouped by region, with the best season. Used inside the Destinations section.",
+	"keywords": [ "destinations", "regions" ],
+	"textdomain": "xdj",
+	"attributes": {},
+	"supports": { "html": false, "inserter": false },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor"
+}

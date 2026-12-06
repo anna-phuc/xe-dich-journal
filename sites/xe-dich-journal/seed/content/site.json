@@ -1,0 +1,66 @@
+{
+  "authors": [
+    {
+      "login": "mai.tran",
+      "email": "mai.tran@xe-dich-journal.test",
+      "first_name": "Mai",
+      "last_name": "Tran",
+      "display_name": "Mai Tran",
+      "description": "Mai writes about northern and central Vietnam and about the food that holds each region together. She grew up between Hanoi and Hue, prefers trains to planes and markets to museums, and will happily walk an extra kilometre for the right bowl of noodles."
+    },
+    {
+      "login": "daniel.ward",
+      "email": "daniel.ward@xe-dich-journal.test",
+      "first_name": "Daniel",
+      "last_name": "Ward",
+      "display_name": "Daniel Ward",
+      "description": "Daniel came to Ho Chi Minh City for a six-month teaching job and stayed for nine years. He covers southern Vietnam, the Mekong Delta and overland trips into Laos and Cambodia, and writes the practical travel tips: visas, packing, buses and budgets."
+    }
+  ],
+  "categories": [
+    { "slug": "northern-vietnam", "name": "Northern Vietnam", "description": "Mountains, mist and the capital's tangled alleys: stories from Hanoi, Sapa and the far north." },
+    { "slug": "central-vietnam", "name": "Central Vietnam", "description": "Old trading towns, imperial Hue, mountain passes and the long beaches around Da Nang." },
+    { "slug": "southern-vietnam", "name": "Southern Vietnam", "description": "Saigon's restless energy and the slow rivers, orchards and floating markets of the Mekong Delta." },
+    { "slug": "beyond-vietnam", "name": "Beyond Vietnam", "description": "Gentle detours across the border to Laos and Cambodia, by plane, bus and boat." },
+    { "slug": "travel-tips", "name": "Travel Tips", "description": "Practical advice on visas, packing, transport and budgets for travelling in Vietnam." }
+  ],
+  "tags": [
+    { "slug": "food", "name": "Food" },
+    { "slug": "culture", "name": "Culture" },
+    { "slug": "hiking", "name": "Hiking" },
+    { "slug": "beaches", "name": "Beaches" },
+    { "slug": "budget", "name": "Budget" },
+    { "slug": "photography", "name": "Photography" },
+    { "slug": "local-life", "name": "Local Life" },
+    { "slug": "itinerary", "name": "Itinerary" },
+    { "slug": "transport", "name": "Transport" },
+    { "slug": "nature", "name": "Nature" }
+  ],
+  "menus": {
+    "primary": {
+      "name": "Primary",
+      "items": [
+        { "type": "page", "slug": "home", "title": "Home" },
+        { "type": "archive", "post_type": "destination", "title": "Destinations" },
+        { "type": "page", "slug": "stories", "title": "Stories", "children": [
+          { "type": "category", "slug": "northern-vietnam" },
+          { "type": "category", "slug": "central-vietnam" },
+          { "type": "category", "slug": "southern-vietnam" },
+          { "type": "category", "slug": "beyond-vietnam" },
+          { "type": "category", "slug": "travel-tips" }
+        ] },
+        { "type": "page", "slug": "about", "title": "About" },
+        { "type": "page", "slug": "contact", "title": "Contact" }
+      ]
+    },
+    "footer": {
+      "name": "Footer",
+      "items": [
+        { "type": "page", "slug": "about-this-project", "title": "About this project" },
+        { "type": "page", "slug": "privacy-policy", "title": "Privacy Policy" },
+        { "type": "page", "slug": "contact", "title": "Contact" },
+        { "type": "feed", "title": "RSS feed" }
+      ]
+    }
+  }
+}

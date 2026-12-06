@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/destinations-section",
+	"version": "0.5.0",
+	"title": "Destinations section",
+	"category": "xdj",
+	"icon": "location-alt",
+	"description": "Section with a heading, a button to all destinations and every destination grouped by region. Click the heading or the button text to change them.",
+	"keywords": [ "destinations", "regions", "places" ],
+	"textdomain": "xdj",
+	"attributes": {
+		"heading": { "type": "string", "default": "Destinations" },
+		"buttonText": { "type": "string", "default": "Explore all destinations" },
+		"buttonUrl": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"example": { "attributes": {} },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor",
+	"style": [ "wp-block-group", "wp-block-heading", "wp-block-paragraph" ]
+}

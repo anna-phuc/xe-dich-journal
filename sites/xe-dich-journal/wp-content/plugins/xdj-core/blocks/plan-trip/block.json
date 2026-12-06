@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/plan-trip",
+	"version": "0.5.0",
+	"title": "Plan this trip (shared)",
+	"category": "xdj",
+	"icon": "clipboard",
+	"description": "Quote request section: short intro, three steps and the trip quote form. Shared by the whole site (also shown under every destination): its texts are edited once in Settings › Xê Dịch Journal.",
+	"keywords": [ "quote", "trip", "plan", "form" ],
+	"textdomain": "xdj",
+	"attributes": {
+		"destination": { "type": "integer", "default": 0 },
+		"showSteps": { "type": "boolean", "default": true },
+		"showHint": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false },
+	"example": { "attributes": {} },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor",
+	"style": [ "wp-block-group", "wp-block-heading", "wp-block-list", "wp-block-paragraph" ]
+}

@@ -1,0 +1,31 @@
+/*
+ * Xê Dịch Journal – inline "value from Site settings" tokens, editor canvas only (includes/setting-tokens.php).
+ * On the site the token is replaced by plain text, so nothing here reaches the front.
+ * The hover hint text (content) is added as inline style so it can be translated.
+ */
+.xdj-token {
+	position: relative;
+	padding: 0 2px;
+	border-radius: 2px;
+	background: #e7f0fb;
+	box-shadow: inset 0 -1px 0 #8fb3dd;
+	cursor: help;
+}
+
+.xdj-token:hover::after {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 0;
+	z-index: 20;
+	width: max-content;
+	max-width: 260px;
+	padding: 4px 8px;
+	border-radius: 2px;
+	background: #1e1e1e;
+	color: #fff;
+	font: 400 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: normal;
+	pointer-events: none;
+}

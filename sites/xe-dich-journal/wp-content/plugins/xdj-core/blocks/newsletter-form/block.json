@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/newsletter-form",
+	"version": "0.5.0",
+	"title": "Newsletter form",
+	"category": "xdj",
+	"icon": "email",
+	"description": "Email sign-up form of the newsletter (sign-ups are saved in Inquiries). Same as the [xdj_newsletter_form] shortcode.",
+	"keywords": [ "newsletter", "subscribe", "email", "form" ],
+	"textdomain": "xdj",
+	"attributes": {},
+	"supports": { "html": false, "multiple": false },
+	"example": { "attributes": {} },
+	"editorScript": "file:./index.js",
+	"editorStyle": "xdj-blocks-editor"
+}

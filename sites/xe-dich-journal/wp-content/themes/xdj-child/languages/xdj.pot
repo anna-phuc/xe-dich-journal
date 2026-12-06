@@ -1,0 +1,498 @@
+# Copyright (C) 2026 Xê Dịch Journal (portfolio demo)
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Xê Dịch Journal Child 0.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/xdj-child\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T09:37:38+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: xdj\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Xê Dịch Journal Child"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Hand-coded GeneratePress child theme for Xê Dịch Journal, a minimal travel magazine about Vietnam. Portfolio demo website – not a real business."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Xê Dịch Journal (portfolio demo)"
+msgstr ""
+
+#: 404.php:26
+msgid "This road leads nowhere"
+msgstr ""
+
+#: 404.php:27
+msgid "The page you are looking for has moved or never existed. Try a search, or head back to the start."
+msgstr ""
+
+#: 404.php:28
+#: search.php:22
+#: searchform.php:11
+#: searchform.php:15
+msgid "Search the journal"
+msgstr ""
+
+#: 404.php:29
+msgid "Back to home"
+msgstr ""
+
+#: 404.php:34
+msgid "Or start with one of these"
+msgstr ""
+
+#: archive-destination.php:18
+msgid "Places we know well, with the best time to go, what a day costs and how to get around."
+msgstr ""
+
+#: archive.php:18
+#: home.php:13
+msgid "Stories"
+msgstr ""
+
+#: archive.php:18
+msgid "Tag"
+msgstr ""
+
+#: archive.php:23
+msgid "Author"
+msgstr ""
+
+#: archive.php:27
+msgid "Archive"
+msgstr ""
+
+#: archive.php:53
+#: home.php:26
+msgid "Browse by category"
+msgstr ""
+
+#: archive.php:59
+msgid "No stories here yet."
+msgstr ""
+
+#: footer.php:13
+msgid "A minimalist travel magazine for curious visitors exploring Vietnam, one slow story at a time."
+msgstr ""
+
+#: footer.php:14
+msgid "Portfolio demo website – not a real business"
+msgstr ""
+
+#: footer.php:15
+msgid "Explore"
+msgstr ""
+
+#: footer.php:16
+msgid "Project"
+msgstr ""
+
+#: footer.php:55
+msgid "Back to top"
+msgstr ""
+
+#: header.php:18
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:24
+msgid "Primary"
+msgstr ""
+
+#: header.php:30
+#: searchform.php:18
+msgid "Search"
+msgstr ""
+
+#: header.php:35
+msgid "Site search"
+msgstr ""
+
+#: header.php:40
+msgid "Menu"
+msgstr ""
+
+#: header.php:45
+msgid "Mobile"
+msgstr ""
+
+#: home.php:31
+msgid "No stories yet."
+msgstr ""
+
+#: inc/breadcrumbs.php:32
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/home-sections.php:31
+msgid "Featured"
+msgstr ""
+
+#: inc/home-sections.php:32
+msgid "Read the story"
+msgstr ""
+
+#: inc/home-sections.php:222
+#: inc/related.php:155
+msgid "Best time:"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: inc/reading-time.php:38
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: category name.
+#: inc/related.php:67
+#, php-format
+msgid "More from %s"
+msgstr ""
+
+#: inc/related.php:70
+msgid "Keep reading"
+msgstr ""
+
+#. translators: %s: destination name.
+#: inc/related.php:107
+#, php-format
+msgid "Stories about %s"
+msgstr ""
+
+#. translators: %s: region name.
+#: inc/related.php:115
+#, php-format
+msgid "Stories from %s"
+msgstr ""
+
+#: inc/related.php:149
+msgid "Related destination"
+msgstr ""
+
+#. translators: %s: destination name.
+#: inc/related.php:165
+#, php-format
+msgid "Open the %s guide"
+msgstr ""
+
+#: inc/setup.php:23
+msgid "Footer menu"
+msgstr ""
+
+#: inc/share.php:36
+msgid "Link copied to the clipboard."
+msgstr ""
+
+#: inc/share.php:36
+msgid "Copying is blocked here. Select the link below and copy it."
+msgstr ""
+
+#: inc/share.php:37
+msgid "Share this story"
+msgstr ""
+
+#: inc/share.php:38
+msgid "Facebook"
+msgstr ""
+
+#: inc/share.php:38
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: inc/share.php:39
+msgid "Copy link"
+msgstr ""
+
+#: inc/share.php:40
+msgid "Share"
+msgstr ""
+
+#: inc/share.php:42
+msgid "Story link"
+msgstr ""
+
+#. translators: %s: site name.
+#: inc/template-tags.php:104
+#, php-format
+msgid "%s, home"
+msgstr ""
+
+#. translators: %s: author name, linked.
+#. translators: %s: author name.
+#: inc/template-tags.php:181
+#: inc/template-tags.php:186
+#, php-format
+msgid "By %s"
+msgstr ""
+
+#. translators: %d: cost per day in US dollars.
+#: inc/template-tags.php:222
+#, php-format
+msgid "From $%d a day"
+msgstr ""
+
+#: inc/template-tags.php:268
+msgid "Filter by region"
+msgstr ""
+
+#: inc/template-tags.php:269
+msgid "All"
+msgstr ""
+
+#: inc/template-tags.php:313
+msgid "Previous"
+msgstr ""
+
+#: inc/template-tags.php:314
+msgid "Next"
+msgstr ""
+
+#: inc/template-tags.php:321
+msgid "Pagination"
+msgstr ""
+
+#: inc/template-tags.php:378
+msgid "About the author"
+msgstr ""
+
+#. translators: %s: author first name.
+#: inc/template-tags.php:388
+#, php-format
+msgid "More by %s"
+msgstr ""
+
+#: inc/toc.php:108
+msgid "Table of contents"
+msgstr ""
+
+#: inc/toc.php:109
+msgid "In this guide"
+msgstr ""
+
+#: index.php:32
+msgid "Nothing here yet."
+msgstr ""
+
+#. translators: %s: search terms.
+#: search.php:25
+#, php-format
+msgid "Search results for “%s”"
+msgstr ""
+
+#: search.php:29
+msgid "Search again"
+msgstr ""
+
+#. translators: %d: number of results.
+#: search.php:34
+#, php-format
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:45
+msgid "No results"
+msgstr ""
+
+#: search.php:46
+msgid "Nothing matched those words. Try a place name, or browse a category instead:"
+msgstr ""
+
+#: search.php:48
+msgid "Type a place, a dish or a topic above, or browse a category:"
+msgstr ""
+
+#: search.php:50
+msgid "Categories"
+msgstr ""
+
+#: searchform.php:16
+msgid "Try Hanoi or street food"
+msgstr ""
+
+#: single-destination.php:50
+msgid "Get a free quote"
+msgstr ""
+
+#: single-destination.php:61
+msgid "Trip info"
+msgstr ""
+
+#: single-destination.php:65
+#: template-parts/card-destination.php:37
+msgid "Best time"
+msgstr ""
+
+#: single-destination.php:71
+#: template-parts/card-destination.php:43
+msgid "Cost per day"
+msgstr ""
+
+#: single-destination.php:77
+msgid "Getting around"
+msgstr ""
+
+#: single.php:74
+msgid "Tags"
+msgstr ""
+
+#: template-parts/card-destination.php:49
+msgid "Get a quote"
+msgstr ""
+
+#. translators: %s: destination name. Read after the visible "Get a quote" by screen readers.
+#: template-parts/card-destination.php:52
+#, php-format
+msgid "for %s"
+msgstr ""
+
+#: template-parts/destination-archive.php:44
+msgid "No destinations here yet. Try another region."
+msgstr ""
+
+#: template-parts/newsletter.php:25
+msgid "One good story a week"
+msgstr ""
+
+#: template-parts/newsletter.php:26
+msgid "Slow-travel notes from Vietnam and its neighbours, every Sunday. No spam, ever."
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ivory"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Sand"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Charcoal"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Terracotta"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Terracotta dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Terracotta light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Fraunces"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Inter"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Body"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "3XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "4XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "8"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "10"
+msgstr ""

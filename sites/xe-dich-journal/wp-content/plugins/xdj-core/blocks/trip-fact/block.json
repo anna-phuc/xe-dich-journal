@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xdj/trip-fact",
+	"version": "0.5.0",
+	"title": "Trip fact",
+	"category": "xdj",
+	"icon": "editor-ul",
+	"description": "One line of the trip info box: a label (e.g. Best time) and its value.",
+	"keywords": [ "trip", "fact" ],
+	"textdomain": "xdj",
+	"parent": [ "xdj/trip-info-box" ],
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"value": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "reusable": false },
+	"example": { "attributes": { "label": "Best time", "value": "October to April" } },
+	"editorScript": "file:./index.js"
+}

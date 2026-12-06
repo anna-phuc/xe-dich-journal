@@ -1,0 +1,13 @@
+# Media library seed: file in seed/images/ | alt text | caption (photo credit). Imported once, matched by meta xdj_seed_key = img-<file name without .jpg>.
+hanoi-old-quarter-storefront.jpg|Lantern-lit tea shop window in Hanoi's Old Quarter|A tea shop window in Hanoi's Old Quarter. Photo: Claire / Unsplash.
+sapa-rice-terraces.jpg|Terraced rice fields and a stream near Sapa|Rice terraces and a mountain stream near Sapa. Photo: Nguyen The Hung / Unsplash.
+ha-long-bay-boats.jpg|Boats on the turquoise water of Ha Long Bay|Boats at anchor in Ha Long Bay. Photo: Marina Lobato / Unsplash.
+hoi-an-yellow-street.jpg|Yellow-walled street in Hoi An hung with silk lanterns|Silk lanterns over a street in Hoi An's old town. Photo: Huy Nguyen / Unsplash.
+hai-van-pass-road.jpg|A road climbing the Hai Van Pass|The road over the Hai Van Pass. Photo: Van Space / Unsplash.
+pho-bowl.jpg|A bowl of noodles with herbs and chopsticks|A bowl of noodle soup with fresh herbs. Photo: Sharon Chen / Unsplash.
+mekong-delta-rowboat.jpg|Rowboats on a palm-lined Mekong Delta canal|Rowboats on a canal in the Mekong Delta. Photo: Jack Young / Unsplash.
+saigon-skyline-river.jpg|Saigon skyline beside the river|The Saigon skyline from across the river. Photo: Peter Nguyen / Unsplash.
+luang-prabang-temple.jpg|Red and white temple in Luang Prabang|A temple in Luang Prabang. Photo: Bo Pan / Unsplash.
+angkor-wat-sunrise.jpg|Angkor Wat reflected in water at sunrise|Angkor Wat at sunrise. Photo: Niels Baars / Unsplash.
+da-nang-dragon-bridge.jpg|Dragon Bridge lit up in Da Nang|The Dragon Bridge over the Han River in Da Nang. Photo: allPhoto Bangkok / Unsplash.
+subscribe-ha-long.jpg|Ha Long Bay boats, background of the Subscribe band|Boats at anchor in Ha Long Bay (Subscribe band crop). Photo: Marina Lobato / Unsplash.
