@@ -4,6 +4,7 @@ A minimal travel magazine about Vietnam, built on WordPress with a hand-coded Ge
 (`xdj-child`) and a small data plugin (`xdj-core`). Portfolio demo website – not a real business.
 
 - Local URL: http://localhost:8883
+- Static preview (Vercel, design and content only – forms need the WordPress build): https://xe-dich-journal.vercel.app/
 - Stack: WordPress 7.x, PHP 8.2 (the binary bundled with the LocalWP app), SQLite (Database Integration plugin),
   GeneratePress (parent theme). No page builder, no Docker, no Git. Comments are switched off (CR-01).
 - Plugins (all free, wordpress.org): `xdj-core` (written for this site) plus, since CR-02, the four plugins allowed

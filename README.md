@@ -4,7 +4,7 @@ Travel magazine about Vietnam – hand-coded GeneratePress child theme, custom b
 
 Portfolio demo website – not a real business. All people and companies on the site are fictional.
 
-- **Live static preview (Vercel):** _add the link after the first deploy_
+- **Live static preview (Vercel):** https://xe-dich-journal.vercel.app/
 - **Full case study, features and screenshots:** [sites/xe-dich-journal/README.md](sites/xe-dich-journal/README.md)
 
 ## What is in this repository
