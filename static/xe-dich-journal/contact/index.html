@@ -11,7 +11,11 @@
 <meta property="og:title" content="Contact" />
 <meta property="og:description" content="Questions about a route, a correction to a guide or an idea for a story: how to get in touch with the Xê Dịch Journal team." />
 <meta property="og:url" content="https://xe-dich-journal.vercel.app/contact/" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://xe-dich-journal.vercel.app/wp-content/uploads/2026/12/hanoi-old-quarter-storefront.jpg" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="1067" />
+<meta property="og:image:alt" content="Lantern-lit tea shop window in Hanoi&#039;s Old Quarter" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/wp-content/themes/xdj-child/assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/wp-content/themes/xdj-child/assets/fonts/fraunces-var-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/wp-content/themes/xdj-child/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,7 +61,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
    Several selectors repeat a class or add an attribute on purpose so they beat the theme's element
    rules (`:focus-visible` with border-radius 2px, `h2`, `select:focus`). Nothing below 16 px (design.md). */
 
-/* ---------- tokens (declared on the component roots; popups live in <body><div role="region" aria-label="Static preview notice" data-wpp-static-note><div role="note" style="background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center">Static preview – forms here are a demo: nothing is sent or stored. Search runs only in the full WordPress build (see the demo video in the README).</div></div>) ---------- */
+/* ---------- tokens (declared on the component roots; popups live in <body><div role="region" aria-label="Static preview notice" data-wpp-static-note><div role="note" style="background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center">Static preview – forms here are a demo: nothing is sent or stored. Search runs only in the full WordPress build. <a href="https://github.com/anna-phuc/xe-dich-journal" style="color:#fff;text-decoration:underline">Source code and setup on GitHub</a></div></div>) ---------- */
 .xdj-fc-select,
 .xdj-fc-date,
 .xdj-fc-pop {
@@ -419,7 +423,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 		<h2 id="xdj-contact-h">Send us a message</h2>
 		<p class="xdj-form-note">Fields marked * are required.</p>
 		<div id="xdj-contact-status" class="xdj-form-status" role="status" aria-live="polite"></div>		<form class="xdj-form" id="xdj-contact-form" action="/wp-admin/admin-post.php" method="post" novalidate>
-			<input type="hidden" name="action" value="xdj_core_contact"><input type="hidden" id="_xdj_nonce" name="_xdj_nonce" value="ae2715c020" /><input type="hidden" name="xdj_return" value="/contact/"><input type="hidden" name="xdj_ts" value=""><div class="xdj-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="xdj-contact-website">Leave this field empty</label><input type="text" id="xdj-contact-website" name="xdj_website" value="" tabindex="-1" autocomplete="off"></div>			<div class="xdj-form__row">
+			<input type="hidden" name="action" value="xdj_core_contact"><input type="hidden" id="_xdj_nonce" name="_xdj_nonce" value="b933a2013f" /><input type="hidden" name="xdj_return" value="/contact/"><input type="hidden" name="xdj_ts" value=""><div class="xdj-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="xdj-contact-website">Leave this field empty</label><input type="text" id="xdj-contact-website" name="xdj_website" value="" tabindex="-1" autocomplete="off"></div>			<div class="xdj-form__row">
 				<div class="xdj-field"><label for="xdj-contact-name">Name<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="text" id="xdj-contact-name" name="name" value="" autocomplete="name" minlength="2" maxlength="80" required></div><div class="xdj-field"><label for="xdj-contact-email">Email<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="email" id="xdj-contact-email" name="email" value="" autocomplete="email" maxlength="100" required></div>			</div>
 			<div class="xdj-field"><label for="xdj-contact-topic">Topic</label><select id="xdj-contact-topic" name="topic"><option value="general" selected='selected'>General question</option><option value="story-idea">Story idea</option><option value="partnership">Partnership</option><option value="trip">Trip question</option></select></div><div class="xdj-field"><label for="xdj-contact-message">Message<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><p class="xdj-field__hint" id="xdj-contact-message-hint">20 to 2,000 characters.</p><textarea id="xdj-contact-message" name="message" minlength="20" maxlength="2000" rows="6" required aria-describedby="xdj-contact-message-hint"></textarea></div><div class="xdj-field xdj-field--check"><div class="xdj-check"><input type="checkbox" id="xdj-contact-consent" name="consent" value="1" required><label for="xdj-contact-consent">I agree that the site may store my message to reply to me, as described in the <a href="/privacy-policy/">Privacy Policy</a>.<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label></div></div>			<button class="xdj-btn" type="submit">Send message</button>
 		</form>

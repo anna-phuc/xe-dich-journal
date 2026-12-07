@@ -4,7 +4,7 @@ A minimal travel magazine about Vietnam, built on WordPress with a hand-coded Ge
 (`xdj-child`) and a small data plugin (`xdj-core`). Portfolio demo website – not a real business.
 
 - Local URL: http://localhost:8883
-- Static preview (Vercel, design and content only – forms need the WordPress build): https://xe-dich-journal.vercel.app/
+- Static preview (Vercel, forms are a demo there: they validate and confirm but send and store nothing): https://xe-dich-journal.vercel.app/
 - Stack: WordPress 7.x, PHP 8.2 (the binary bundled with the LocalWP app), SQLite (Database Integration plugin),
   GeneratePress (parent theme). No page builder, no Docker, no Git. Comments are switched off (CR-01).
 - Plugins (all free, wordpress.org): `xdj-core` (written for this site) plus, since CR-02, the four plugins allowed
@@ -26,9 +26,9 @@ and scaled down to keep the files small.
 | --- | --- |
 | ![Luang Prabang story at 1280 px: breadcrumb, reading time, table of contents, "Trip at a glance" box, share buttons and related stories](docs/screenshots/story-1280.jpg) | ![Hanoi destination at 1280 px: trip info box and the "Plan this trip – request a free quote" form with the price estimate](docs/screenshots/destination-quote-form-1280.jpg) |
 
-## Demo video
+## Live preview
 
-Video: (người dùng bổ sung link sau khi quay)
+Static preview (Vercel): https://xe-dich-journal.vercel.app/ – the quote, contact and newsletter forms are a demo there (they validate and confirm but send and store nothing); comments, search and the RSS feed run in the full WordPress build (see *Run it locally* in the [repository README](../../README.md)).
 
 ## Layout
 
