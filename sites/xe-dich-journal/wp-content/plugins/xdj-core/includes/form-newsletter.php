@@ -30,9 +30,11 @@ function xdj_core_newsletter_form() {
 			<input id="xdj-sub-email" type="email" name="email" value="<?php echo esc_attr( $value ); ?>" autocomplete="email" maxlength="100" placeholder="<?php esc_attr_e( 'you@example.com', 'xdj' ); ?>" required aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>"<?php echo $error ? ' aria-invalid="true"' : ''; ?>>
 			<button class="xdj-btn" type="submit"><?php esc_html_e( 'Subscribe', 'xdj' ); ?></button>
 		</div>
-		<?php if ( $error ) : ?>
-			<p class="xdj-field__err" id="xdj-sub-email-err"><?php echo esc_html( $error ); ?></p>
-		<?php endif; ?>
+		<?php
+		if ( $error ) {
+			echo xdj_core_form_error_html( 'xdj-sub-email-err', $error ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in xdj_core_form_error_html().
+		}
+		?>
 		<p class="xdj-hint" id="xdj-sub-hint"><?php esc_html_e( "We'll only use your email to send the newsletter.", 'xdj' ); ?></p>
 		<?php xdj_core_form_status( 'newsletter', $state, (string) xdj_core_setting( 'newsletter_thanks' ) ); ?>
 	</form>
@@ -87,7 +89,8 @@ function xdj_core_newsletter_handle() {
 	if ( '' === $raw ) {
 		xdj_core_form_fail( 'newsletter', $values, array( 'email' => __( 'Please enter your email address.', 'xdj' ) ) );
 	}
-	if ( ! is_email( $email ) || strtolower( $raw ) !== $email ) {
+	xdj_core_form_header_fields( 'newsletter', array( 'email' ) ); // Logs a line break; the check below rejects it.
+	if ( ! is_email( $email ) || strtolower( $raw ) !== $email || ! xdj_core_form_email_ok( xdj_core_post_raw( 'email' ) ) ) {
 		xdj_core_form_fail( 'newsletter', $values, array( 'email' => __( 'Please enter a valid email address, like name@example.com.', 'xdj' ) ) );
 	}
 

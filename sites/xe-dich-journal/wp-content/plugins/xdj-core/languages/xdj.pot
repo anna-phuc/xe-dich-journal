@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T04:43:11+00:00\n"
+"POT-Creation-Date: 2026-12-07T08:07:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: xdj\n"
@@ -31,7 +31,6 @@ msgstr ""
 
 #: includes/blocks.php:48
 #: includes/settings.php:161
-#: patterns-archived/trip-info-box-pattern.php:60
 msgid "Xê Dịch Journal"
 msgstr ""
 
@@ -46,6 +45,92 @@ msgstr ""
 msgid "By %s"
 msgstr ""
 
+#: includes/form-bot-guard.php:51
+msgid "Hidden field filled (honeypot)"
+msgstr ""
+
+#: includes/form-bot-guard.php:52
+msgid "Time-stamp field missing from the request"
+msgstr ""
+
+#: includes/form-bot-guard.php:53
+msgid "Forged time stamp"
+msgstr ""
+
+#: includes/form-bot-guard.php:54
+msgid "Sent too fast after the page loaded"
+msgstr ""
+
+#: includes/form-bot-guard.php:55
+msgid "Too many links, or a link in the name"
+msgstr ""
+
+#: includes/form-bot-guard.php:56
+msgid "Unusual characters"
+msgstr ""
+
+#: includes/form-bot-guard.php:57
+msgid "Line break in the name or email (shown: field error)"
+msgstr ""
+
+#: includes/form-bot-guard.php:58
+msgid "Invalid security token (shown: session expired)"
+msgstr ""
+
+#: includes/form-bot-guard.php:59
+msgid "Time stamp older than 2 hours (shown: session expired)"
+msgstr ""
+
+#: includes/form-bot-guard.php:60
+msgid "Too many submissions from one connection (shown: try again later)"
+msgstr ""
+
+#: includes/form-bot-guard.php:254
+#: includes/form-bot-guard.php:255
+#: includes/form-bot-guard.php:283
+msgid "Blocked submissions"
+msgstr ""
+
+#: includes/form-bot-guard.php:270
+msgid "Sorry, you are not allowed to view this page."
+msgstr ""
+
+#: includes/form-bot-guard.php:277
+#: includes/inquiries.php:21
+msgid "Contact"
+msgstr ""
+
+#: includes/form-bot-guard.php:278
+#: includes/inquiries.php:23
+msgid "Newsletter"
+msgstr ""
+
+#: includes/form-bot-guard.php:279
+msgid "Trip quote"
+msgstr ""
+
+#. translators: %d: number of entries kept.
+#: includes/form-bot-guard.php:289
+#, php-format
+msgid "Form submissions that looked automated or broke a limit. Visitors saw the normal thank-you message (or the message named in the reason), and nothing was saved as an inquiry or emailed. Only the latest %d are kept; no IP address and nothing the visitor typed is stored."
+msgstr ""
+
+#: includes/form-bot-guard.php:296
+msgid "Nothing blocked yet."
+msgstr ""
+
+#: includes/form-bot-guard.php:301
+msgid "Time"
+msgstr ""
+
+#: includes/form-bot-guard.php:302
+msgid "Form"
+msgstr ""
+
+#: includes/form-bot-guard.php:303
+msgid "Reason"
+msgstr ""
+
 #. translators: %s: reply time from the settings, e.g. "within a week".
 #: includes/form-contact.php:27
 #, php-format
@@ -57,37 +142,37 @@ msgid "Send us a message"
 msgstr ""
 
 #: includes/form-contact.php:50
-#: includes/form-quote.php:162
+#: includes/form-quote.php:173
 msgid "Fields marked * are required."
 msgstr ""
 
 #: includes/form-contact.php:60
-#: includes/form-contact.php:214
-#: includes/form-quote.php:169
-#: includes/form-quote.php:519
+#: includes/form-contact.php:218
+#: includes/form-quote.php:180
+#: includes/form-quote.php:534
 #: includes/inquiries.php:133
 #: includes/inquiries.php:232
 msgid "Name"
 msgstr ""
 
 #: includes/form-contact.php:75
-#: includes/form-contact.php:215
-#: includes/form-newsletter.php:121
-#: includes/form-quote.php:183
-#: includes/form-quote.php:520
+#: includes/form-contact.php:219
+#: includes/form-newsletter.php:124
+#: includes/form-quote.php:194
+#: includes/form-quote.php:535
 #: includes/inquiries.php:134
 #: includes/inquiries.php:233
 msgid "Email"
 msgstr ""
 
 #: includes/form-contact.php:93
-#: includes/form-contact.php:216
+#: includes/form-contact.php:220
 #: includes/inquiries.php:136
 msgid "Topic"
 msgstr ""
 
 #: includes/form-contact.php:104
-#: includes/form-contact.php:217
+#: includes/form-contact.php:221
 #: includes/inquiries.php:137
 msgid "Message"
 msgstr ""
@@ -104,63 +189,76 @@ msgstr ""
 msgid "Send message"
 msgstr ""
 
-#: includes/form-contact.php:158
-#: includes/form-quote.php:410
+#: includes/form-contact.php:160
+#: includes/form-quote.php:423
+#: includes/static-demo.php:66
 msgid "Please enter your name."
 msgstr ""
 
-#: includes/form-contact.php:160
-#: includes/form-quote.php:412
+#: includes/form-contact.php:162
+#: includes/form-quote.php:425
+msgid "Please enter your name on one line."
+msgstr ""
+
+#: includes/form-contact.php:164
+#: includes/form-quote.php:427
+#: includes/static-demo.php:67
 msgid "Your name should be between 2 and 80 characters."
 msgstr ""
 
-#: includes/form-contact.php:163
-#: includes/form-newsletter.php:88
-#: includes/form-quote.php:417
+#: includes/form-contact.php:167
+#: includes/form-newsletter.php:90
+#: includes/form-quote.php:432
+#: includes/static-demo.php:70
 msgid "Please enter your email address."
 msgstr ""
 
-#: includes/form-contact.php:165
-#: includes/form-newsletter.php:91
-#: includes/form-quote.php:419
+#: includes/form-contact.php:169
+#: includes/form-newsletter.php:94
+#: includes/form-quote.php:434
+#: includes/static-demo.php:71
 msgid "Please enter a valid email address, like name@example.com."
 msgstr ""
 
-#: includes/form-contact.php:172
+#: includes/form-contact.php:176
+#: includes/static-demo.php:83
 msgid "Please write a message."
 msgstr ""
 
-#: includes/form-contact.php:174
+#: includes/form-contact.php:178
+#: includes/static-demo.php:84
 msgid "Your message is a little short – please use at least 20 characters."
 msgstr ""
 
-#: includes/form-contact.php:176
+#: includes/form-contact.php:180
+#: includes/static-demo.php:85
 msgid "Your message is too long – please keep it under 2,000 characters."
 msgstr ""
 
-#: includes/form-contact.php:179
+#: includes/form-contact.php:183
+#: includes/static-demo.php:88
 msgid "Please agree to the privacy policy so we can store your message."
 msgstr ""
 
 #. translators: %s: sender name.
-#: includes/form-contact.php:194
+#: includes/form-contact.php:198
 #, php-format
 msgid "Contact message from %s"
 msgstr ""
 
-#: includes/form-contact.php:205
+#: includes/form-contact.php:209
 msgid "Sorry, your message could not be saved. Please try again later."
 msgstr ""
 
 #. translators: %s: sender name.
-#: includes/form-contact.php:212
+#: includes/form-contact.php:216
 #, php-format
 msgid "New contact message from %s"
 msgstr ""
 
-#: includes/form-contact.php:218
-#: includes/form-newsletter.php:122
-#: includes/form-quote.php:530
+#: includes/form-contact.php:222
+#: includes/form-newsletter.php:125
+#: includes/form-quote.php:545
 msgid "Admin"
 msgstr ""
 
@@ -169,7 +267,7 @@ msgid "Email address"
 msgstr ""
 
 #: includes/form-newsletter.php:28
-#: includes/forms.php:530
+#: includes/forms.php:533
 msgid "(required)"
 msgstr ""
 
@@ -181,21 +279,21 @@ msgstr ""
 msgid "Subscribe"
 msgstr ""
 
-#: includes/form-newsletter.php:36
+#: includes/form-newsletter.php:38
 msgid "We'll only use your email to send the newsletter."
 msgstr ""
 
 #. translators: %s: email address.
-#: includes/form-newsletter.php:105
+#: includes/form-newsletter.php:108
 #, php-format
 msgid "Subscriber %s"
 msgstr ""
 
-#: includes/form-newsletter.php:113
+#: includes/form-newsletter.php:116
 msgid "Sorry, we could not save your sign-up. Please try again later."
 msgstr ""
 
-#: includes/form-newsletter.php:119
+#: includes/form-newsletter.php:122
 msgid "New subscriber"
 msgstr ""
 
@@ -206,264 +304,262 @@ msgstr ""
 #. translators: %s: estimated total in US dollars, e.g. 630.
 #. translators: %s: estimated total in US dollars. Keep the placeholder.
 #: includes/form-quote.php:102
-#: includes/form-quote.php:349
+#: includes/form-quote.php:360
 #, php-format
 msgid "Estimated from $%s – a local expert will confirm the final price."
 msgstr ""
 
 #. translators: %s: reference number such as XDJ-202642.
-#: includes/form-quote.php:149
+#: includes/form-quote.php:125
 #, php-format
 msgid "Your reference is %s."
 msgstr ""
 
 #. translators: %s: reply time from the settings, e.g. "within two working days".
-#: includes/form-quote.php:152
+#: includes/form-quote.php:128
 #, php-format
 msgid "A local expert will reply %s."
 msgstr ""
 
-#: includes/form-quote.php:198
+#: includes/form-quote.php:209
 msgid "Phone (optional)"
 msgstr ""
 
-#: includes/form-quote.php:212
-#: includes/form-quote.php:522
+#: includes/form-quote.php:223
+#: includes/form-quote.php:537
 #: includes/inquiries.php:139
 msgid "Start date"
 msgstr ""
 
-#: includes/form-quote.php:228
+#: includes/form-quote.php:239
 #: includes/inquiries.php:140
 msgid "Trip length (days)"
 msgstr ""
 
-#: includes/form-quote.php:229
-#: includes/form-quote.php:524
+#: includes/form-quote.php:240
+#: includes/form-quote.php:539
 #: includes/inquiries.php:141
 msgid "Adults"
 msgstr ""
 
-#: includes/form-quote.php:230
-#: includes/form-quote.php:525
+#: includes/form-quote.php:241
+#: includes/form-quote.php:540
 #: includes/inquiries.php:142
 msgid "Children"
 msgstr ""
 
-#: includes/form-quote.php:258
-#: includes/form-quote.php:526
+#: includes/form-quote.php:269
+#: includes/form-quote.php:541
 #: includes/inquiries.php:143
 msgid "Budget per person"
 msgstr ""
 
-#: includes/form-quote.php:269
-#: includes/form-quote.php:527
+#: includes/form-quote.php:280
+#: includes/form-quote.php:542
 #: includes/inquiries.php:144
 msgid "Interests"
 msgstr ""
 
-#: includes/form-quote.php:284
+#: includes/form-quote.php:295
 msgid "Notes (optional)"
 msgstr ""
 
-#: includes/form-quote.php:288
+#: includes/form-quote.php:299
 msgid "Pace, places you already know, dietary needs… Up to 1,500 characters."
 msgstr ""
 
-#: includes/form-quote.php:298
+#: includes/form-quote.php:309
 msgid "Rough estimate for your group"
 msgstr ""
 
 #. translators: %s: cost per day in US dollars.
-#: includes/form-quote.php:303
+#: includes/form-quote.php:314
 #, php-format
 msgid "Based on about $%s per adult per day (children count as half). Not a binding price."
 msgstr ""
 
-#: includes/form-quote.php:313
+#: includes/form-quote.php:324
 msgid "I agree that the site may store these details to prepare my quote, as described in the"
 msgstr ""
 
-#: includes/form-quote.php:321
+#: includes/form-quote.php:332
 msgid "Request my free quote"
 msgstr ""
 
-#: includes/form-quote.php:404
+#: includes/form-quote.php:417
 msgid "This destination is not available for quotes. Please choose another destination."
 msgstr ""
 
-#: includes/form-quote.php:423
+#: includes/form-quote.php:438
+#: includes/static-demo.php:99
 msgid "Please use 7 to 20 characters: digits, spaces, +, - and brackets."
 msgstr ""
 
-#: includes/form-quote.php:428
+#: includes/form-quote.php:443
+#: includes/static-demo.php:102
 msgid "Please choose a start date."
 msgstr ""
 
-#: includes/form-quote.php:430
+#: includes/form-quote.php:445
+#: includes/static-demo.php:103
 msgid "Please enter the date as YYYY-MM-DD."
 msgstr ""
 
-#: includes/form-quote.php:432
+#: includes/form-quote.php:447
+#: includes/static-demo.php:104
 msgid "The start date is in the past. Please choose today or a later date."
 msgstr ""
 
-#: includes/form-quote.php:434
+#: includes/form-quote.php:449
+#: includes/static-demo.php:105
 msgid "We can only plan trips up to two years ahead."
 msgstr ""
 
-#: includes/form-quote.php:441
+#: includes/form-quote.php:456
+#: includes/static-demo.php:108
 msgid "Trip length must be between 1 and 30 days."
 msgstr ""
 
-#: includes/form-quote.php:444
+#: includes/form-quote.php:459
+#: includes/static-demo.php:111
 msgid "Please include at least 1 adult (12 at most)."
 msgstr ""
 
-#: includes/form-quote.php:447
+#: includes/form-quote.php:462
+#: includes/static-demo.php:115
 msgid "Children must be a number from 0 to 8."
 msgstr ""
 
-#: includes/form-quote.php:454
+#: includes/form-quote.php:469
+#: includes/static-demo.php:119
 msgid "Your notes are too long – please keep them under 1,500 characters."
 msgstr ""
 
-#: includes/form-quote.php:457
+#: includes/form-quote.php:472
+#: includes/static-demo.php:122
 msgid "Please agree to the privacy policy so we can prepare your quote."
 msgstr ""
 
 #. translators: 1: destination, 2: visitor name.
 #. translators: 1: destination, 2: reference.
-#: includes/form-quote.php:479
-#: includes/form-quote.php:515
+#: includes/form-quote.php:494
+#: includes/form-quote.php:530
 #, php-format
 msgid "Quote request – %1$s – %2$s"
 msgstr ""
 
-#: includes/form-quote.php:498
+#: includes/form-quote.php:513
 msgid "Sorry, your request could not be saved. Please try again later."
 msgstr ""
 
 #. translators: 1: reference, 2: destination, 3: visitor name.
-#: includes/form-quote.php:508
+#: includes/form-quote.php:523
 #, php-format
 msgid "%1$s – %2$s – %3$s"
 msgstr ""
 
-#: includes/form-quote.php:517
+#: includes/form-quote.php:532
 #: includes/inquiries.php:132
 msgid "Reference"
 msgstr ""
 
-#: includes/form-quote.php:518
+#: includes/form-quote.php:533
 #: includes/inquiries.php:138
 #: includes/inquiries.php:234
 msgid "Destination"
 msgstr ""
 
-#: includes/form-quote.php:521
+#: includes/form-quote.php:536
 #: includes/inquiries.php:135
 msgid "Phone"
 msgstr ""
 
-#: includes/form-quote.php:523
+#: includes/form-quote.php:538
 msgid "Trip length"
 msgstr ""
 
-#: includes/form-quote.php:528
+#: includes/form-quote.php:543
 #: includes/inquiries.php:145
 msgid "Notes"
 msgstr ""
 
-#: includes/form-quote.php:529
+#: includes/form-quote.php:544
 #: includes/inquiries.php:146
 msgid "Estimate (USD)"
 msgstr ""
 
-#: includes/forms.php:259
+#: includes/forms.php:261
 msgctxt "date field placeholder, same order as the typed date"
 msgid "MM/DD/YYYY"
 msgstr ""
 
-#: includes/forms.php:260
+#: includes/forms.php:262
 msgid "Type the date as MM/DD/YYYY, or use the calendar button."
 msgstr ""
 
-#: includes/forms.php:261
-#: includes/forms.php:264
+#: includes/forms.php:263
+#: includes/forms.php:266
 msgid "Choose date"
 msgstr ""
 
 #. translators: %s: selected date such as "Monday, December 14, 2026".
-#: includes/forms.php:263
+#: includes/forms.php:265
 #, php-format
 msgid "Change date, %s"
 msgstr ""
 
-#: includes/forms.php:265
+#: includes/forms.php:267
 msgid "Previous month"
 msgstr ""
 
-#: includes/forms.php:266
+#: includes/forms.php:268
 msgid "Next month"
 msgstr ""
 
-#: includes/forms.php:267
+#: includes/forms.php:269
 msgid "Today"
 msgstr ""
 
-#: includes/forms.php:268
+#: includes/forms.php:270
 msgid "Clear"
 msgstr ""
 
-#: includes/forms.php:336
+#: includes/forms.php:339
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/forms.php:416
+#: includes/forms.php:419
 msgid "Your session has expired. Please send the form again."
 msgstr ""
 
-#: includes/forms.php:417
+#: includes/forms.php:420
 msgid "Too many attempts from your connection. Please wait ten minutes and try again."
 msgstr ""
 
-#: includes/forms.php:418
+#: includes/forms.php:421
 msgid "The form is very busy right now. Please check your details and send it again in a few minutes."
 msgstr ""
 
-#: includes/forms.php:449
+#: includes/forms.php:452
 msgid "Please check the fields marked below and try again."
 msgstr ""
 
-#: includes/forms.php:590
+#: includes/forms.php:604
 msgid "Privacy Policy"
 msgstr ""
 
-#: includes/forms.php:1044
-msgid "That was quick! Please wait a few seconds and send the form again."
-msgstr ""
-
-#: includes/forms.php:1057
+#: includes/forms.php:1089
 msgid "Too many messages from your connection. Please wait ten minutes and try again."
 msgstr ""
 
 #. translators: %s: site URL.
-#: includes/forms.php:1087
+#: includes/forms.php:1119
 #, php-format
 msgid "Sent by the form on %s"
 msgstr ""
 
-#: includes/inquiries.php:21
-msgid "Contact"
-msgstr ""
-
 #: includes/inquiries.php:22
 msgid "Quote"
-msgstr ""
-
-#: includes/inquiries.php:23
-msgid "Newsletter"
 msgstr ""
 
 #: includes/inquiries.php:63
@@ -551,7 +647,6 @@ msgid "Best time to visit"
 msgstr ""
 
 #: includes/meta-boxes.php:51
-#: patterns-archived/trip-info-box-pattern.php:73
 #: blocks/trip-info-box/index.js:14
 msgid "October to April"
 msgstr ""
@@ -783,7 +878,6 @@ msgstr ""
 
 #: includes/seo.php:200
 #: includes/settings.php:43
-#: patterns-archived/section-patterns.php:145
 msgid "Destinations"
 msgstr ""
 
@@ -826,22 +920,18 @@ msgid "Destinations in Vietnam and nearby, with the best time to go, what a day 
 msgstr ""
 
 #: includes/settings.php:46
-#: patterns-archived/section-patterns.php:178
 msgid "One good story a week"
 msgstr ""
 
 #: includes/settings.php:47
-#: patterns-archived/section-patterns.php:179
 msgid "Slow-travel notes from Vietnam and its neighbours, every Sunday. No spam, ever."
 msgstr ""
 
 #: includes/settings.php:49
-#: patterns-archived/section-patterns.php:212
 msgid "Free, no obligation"
 msgstr ""
 
 #: includes/settings.php:50
-#: patterns-archived/section-patterns.php:213
 msgid "Plan this trip – request a free quote"
 msgstr ""
 
@@ -850,12 +940,10 @@ msgid "Tell us when you would like to visit {destination} and who is coming. A l
 msgstr ""
 
 #: includes/settings.php:53
-#: patterns-archived/section-patterns.php:198
 msgid "Send the form – it takes about two minutes."
 msgstr ""
 
 #: includes/settings.php:54
-#: patterns-archived/section-patterns.php:199
 msgid "Get a reference number straight away."
 msgstr ""
 
@@ -864,7 +952,6 @@ msgid "Receive a tailored plan and price {reply_time}."
 msgstr ""
 
 #: includes/settings.php:57
-#: patterns-archived/section-patterns.php:216
 msgid "A quote is not a booking and nothing is paid on this site."
 msgstr ""
 
@@ -976,7 +1063,6 @@ msgid "The list of all destinations at /destinations/."
 msgstr ""
 
 #: includes/settings.php:194
-#: patterns-archived/section-patterns.php:44
 msgid "Subscribe band"
 msgstr ""
 
@@ -1183,103 +1269,24 @@ msgstr ""
 msgid "\"%s\" cannot be empty. The previous text was kept."
 msgstr ""
 
-#: patterns-archived/section-patterns.php:42
-msgid "Home: latest stories"
+#: includes/static-demo.php:189
+msgid "(Demo – this preview does not send or store data.)"
 msgstr ""
 
-#: patterns-archived/section-patterns.php:42
-msgid "Section heading, a link to all stories and the newest stories as cards."
+#: includes/static-demo.php:190
+msgid "Search runs only in the full WordPress version of Xê Dịch Journal. Browse the destinations and stories from the menu instead."
 msgstr ""
 
-#: patterns-archived/section-patterns.php:43
-msgid "Home: destinations by region"
+#: includes/static-demo.php:191
+msgid "This feature runs only in the full WordPress version of Xê Dịch Journal."
 msgstr ""
 
-#: patterns-archived/section-patterns.php:43
-msgid "Section heading, a button to all destinations and the destinations grouped by region."
+#: includes/static-demo.php:192
+msgid "Close message"
 msgstr ""
 
-#: patterns-archived/section-patterns.php:44
-msgid "Dark band with a background photo, heading, text and the newsletter form."
-msgstr ""
-
-#: patterns-archived/section-patterns.php:45
-msgid "Plan this trip (quote request)"
-msgstr ""
-
-#: patterns-archived/section-patterns.php:45
-msgid "Quote request section with three steps and the trip quote form. On a story, set destination=\"hanoi\" in the shortcode."
-msgstr ""
-
-#: patterns-archived/section-patterns.php:125
-msgid "Latest stories"
-msgstr ""
-
-#: patterns-archived/section-patterns.php:126
-msgid "All stories"
-msgstr ""
-
-#: patterns-archived/section-patterns.php:146
-msgid "Explore all destinations"
-msgstr ""
-
-#: patterns-archived/section-patterns.php:200
-msgid "Receive a tailored plan and price [xdj_quote_reply]."
-msgstr ""
-
-#: patterns-archived/section-patterns.php:214
-msgid "Tell us when you would like to visit [xdj_destination_name] and who is coming. A local expert will put together a route and a price for you."
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:33
-msgid "Trip at a glance"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:66
-msgid "Trip info box"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:67
-msgid "A \"Trip at a glance\" box with the best time to go, trip length, daily budget and how to get there. Replace the example values with the facts of your story."
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:73
-#: blocks/trip-info-box/index.js:14
-msgid "Best time"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:74
-#: blocks/trip-info-box/index.js:15
-msgid "How long"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:74
-#: blocks/trip-info-box/index.js:15
-msgid "3 days"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:75
-#: blocks/trip-info-box/index.js:16
-msgid "Daily budget"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:75
-#: blocks/trip-info-box/index.js:16
-msgid "From $45 per person"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:76
-#: blocks/trip-info-box/index.js:17
-msgid "Getting there"
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:76
-#: blocks/trip-info-box/index.js:17
-msgid "Fly into the nearest airport, then take a taxi or Grab into town."
-msgstr ""
-
-#: patterns-archived/trip-info-box-pattern.php:78
-msgid "Prices checked at the time of writing and given in US dollars."
+#: includes/static-demo.php:217
+msgid "Please note that Xê Dịch Journal is a portfolio demo website. On this preview the form is a demo: messages are not sent or stored anywhere."
 msgstr ""
 
 #: assets/js/setting-tokens.js:26
@@ -1521,6 +1528,34 @@ msgstr ""
 
 #: blocks/trip-fact/index.js:39
 msgid "Value"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:14
+msgid "Best time"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:15
+msgid "How long"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:15
+msgid "3 days"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:16
+msgid "Daily budget"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:16
+msgid "From $45 per person"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:17
+msgid "Getting there"
+msgstr ""
+
+#: blocks/trip-info-box/index.js:17
+msgid "Fly into the nearest airport, then take a taxi or Grab into town."
 msgstr ""
 
 #: blocks/trip-info-box/index.js:43

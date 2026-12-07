@@ -158,9 +158,10 @@ test('CR-01 nền form | gửi < 3s, nonce sai, return ngoài site, XSS → khô
   await page.goto('/contact/');
   await fill();
   await page.click('#xdj-contact-form button[type="submit"]');
-  await expect(page.locator('#xdj-contact-status')).toContainText('That was quick');
-  // Giữ giá trị đã nhập: thẻ HTML bị sanitize_text_field bỏ, dấu " và & được escape đúng trong value.
-  await expect(page.locator('#xdj-contact-name')).toHaveValue('Tom "Q" bold & Co');
+  // BOT-05 (2026-12-07): quá nhanh = chặn im lặng, thông báo cảm ơn chung, không bản ghi.
+  // Bỏ kỳ vọng "giữ giá trị đã nhập": form được vẽ lại ở trạng thái thành công, không còn giữ giá trị.
+  await expect(page.locator('#xdj-contact-status')).toContainText('Thank you');
+  expect(inquiryCount(), 'quá nhanh: không bản ghi').toBe(before);
   expect(await page.locator('#xdj-contact-form b').count()).toBe(0);
 
   // 2) Nonce sai.

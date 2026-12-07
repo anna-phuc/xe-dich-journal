@@ -505,4 +505,112 @@ Vấn đề: `<select>` native trên Chrome macOS mở menu hệ thống nền �
 - Hai thay đổi JS (`popupHost`, `place()` theo offsetParent) nên đưa ngược vào bản mẫu AKD + `docs/form-controls-ux.md` (mục API) nếu các site khác cũng cần axe `region` sạch – không sửa AKD/doc trong lượt này.
 - "No preference" (option đầu value rỗng của Budget) được component coi là placeholder → chữ màu muted trên ô (7:1, vẫn đọc rõ); hành vi chung của component, không đổi.
 
+## Static demo forms (2026-12-07)
+
+Yêu cầu orchestrator: trên bản tĩnh (Vercel, không PHP) form không còn báo Forbidden/không làm gì; form lead chạy như demo
+(kiểm dữ liệu, lỗi + thành công giống bản thật, KHÔNG gửi request, không localStorage), tính năng động → thông báo lịch sự.
+Bản WordPress local không đổi. Cách làm chung + checklist: `docs/static-demo-forms.md`.
+
+### Kiểm kê form
+
+| Trang | Form | Loại | Bản tĩnh |
+| --- | --- | --- | --- |
+| /contact/ | `#xdj-contact-form` (Contact) | (a) lead | demo: kiểm + "Thank you – your message has been sent…" + dòng Demo |
+| mọi trang có band Subscribe (Home, bài, destination…) | `#xdj-subscribe-form` | (a) lead | demo, lỗi dưới `.xdj-subform__row` |
+| /destinations/<slug>/ (7 trang) | `#xdj-quote-form` (Plan this trip) | (a) lead | demo + mã `XDJ-<năm><3 số>` giống mã thật |
+| header/404/mọi trang | `.xdj-searchform` (`?s=`) | (b) | toast "Search runs only in the full WordPress version…" |
+
+### File tạo / sửa
+
+- Mới `wp-content/plugins/xdj-core/includes/static-demo.php` – chỉ nạp hook khi `wpp_is_static_export()`: in template thành công /
+  tóm tắt lỗi / dòng lỗi (markup thật từ `xdj_core_form_status()` + `xdj_core_form_error_html()`), quy tắc + thông báo giống handler,
+  cấu hình site (chuỗi, mẫu thông báo `.xdj-form-status`, chặn `.xdj-searchform`).
+- `includes/forms.php`: thêm `xdj_core_form_error_html()` (dùng cho mọi dòng lỗi field), `xdj_core_form_hidden_fields()` nhánh tĩnh
+  gọi `xdj_core_static_demo_mark()`.
+- `includes/form-newsletter.php`: dòng lỗi qua helper. `includes/form-quote.php`: `xdj_core_quote_success_message( $ref )` dùng chung
+  cho handler và template demo. `xdj-core.php`: require static-demo.php. `languages/xdj.pot` tạo lại.
+- Dùng chung (một lần cho 4 site): `shared/static-demo/static-demo-forms.js` + `.css` (mới), `shared/mu-plugins/static-export-helper.php`
+  (`wpp_static_demo_templates()`, `wpp_static_demo_print_site_config()`), `scripts/static-export.sh` (biến `STATIC_OUT`, dải thông báo
+  mới "forms here are a demo", bước 4b chép JS/CSS + gắn `<script defer>`), `docs/static-demo-forms.md`.
+
+### Tự kiểm
+
+- Xuất vào thư mục tạm bằng `STATIC_OUT=<tạm>/static/xe-dich-journal bash scripts/static-export.sh xe-dich-journal` (KHÔNG ghi
+  `static/xe-dich-journal`), 46 trang, 0 link lỗi; phục vụ bằng `"$WPP_PHP" -S 127.0.0.1:8913` rồi tắt.
+- Playwright (Chrome) 1280 + 375: Contact / Subscribe / Quote – gửi rỗng → lỗi đúng chữ handler, `aria-invalid`, tóm tắt lỗi, focus ô
+  đầu; hợp lệ → hộp thành công y bản thật + "(Demo – this preview does not send or store data.)", form reset; 0 POST, 0 HTTP ≥ 400,
+  console 0, axe 0 vi phạm mới. Search → toast, không điều hướng, không Forbidden. Footer "Portfolio demo website" giữ nguyên.
+- Bản local vẫn gửi thật: 1 lần Quote → xdj_inquiry #140 (XDJ-2026140) + email `runtime/mail/xe-dich-journal/20261207-131137-20890.eml`,
+  hộp thành công khớp template demo. Chờ người dùng duyệt xóa (ghi STATUS.md).
+- PHPCS (ruleset site) exit 0 cho 5 file PHP; helper dùng chung PHPCS exit 0 (prefix `wpp_`); `php -l` OK; `node --check` OK;
+  `check-php-log.sh xe-dich-journal` C-07 PASS.
+
+### Còn lại / ghi chú
+
+- Bản tĩnh `static/xe-dich-journal/` cần xuất lại (orchestrator/Reviewer) để có form demo.
+- Lỡ vi phạm quy tắc (lượt này): 1 lệnh Bash có heredoc rỗng (`python3 - <<'X'`, không nội dung) – không chạy gì, không tạo/xóa file;
+  sau đó chỉ dùng Write/Edit.
+
+### Bổ sung theo orchestrator: câu "stored privately on the demo site" trên bản tĩnh
+
+- Nguồn: đoạn `core/paragraph` trong nội dung trang Contact #34 ("…Messages sent through this form are stored privately on the demo
+  site…"). Không sửa dữ liệu: `xdj_core_static_demo_paragraph()` (filter `render_block_core/paragraph`, chỉ hook khi xuất tĩnh) thay chữ
+  đoạn đó bằng "Please note that Xê Dịch Journal is a portfolio demo website. On this preview the form is a demo: messages are not sent or
+  stored anywhere."; bản WordPress giữ câu cũ (curl /contact/ local). `languages/xdj.pot` tạo lại.
+- Không đổi: Privacy Policy (mô tả xử lý dữ liệu của bản đầy đủ).
+- Kiểm: `php -l` + PHPCS exit 0; xuất tạm 46 trang, /contact/ có câu mới; Playwright Contact 1280 + 375 vẫn đạt; `check-php-log.sh` C-07 PASS.
+
+## Anti-bot hardening (2026-12-07)
+
+Đầu vào: `qa/reports/anti-bot-audit-2026-12-07.md` (BOT-01…06, đều Minor), mẫu AKD `akd-core/includes/forms.php`. Áp cho 3 form
+Contact, Quote (6 điểm đến), Subscribe.
+
+### File
+
+- Mới `wp-content/plugins/xdj-core/includes/form-bot-guard.php`: đọc POST thô (`xdj_core_post_raw`), lý do chặn, nhật ký chặn
+  (`xdj_core_form_log_block`), trả lời im lặng (`xdj_core_form_block` → `xdj_status=sent`, không mã tham chiếu), kiểm link / ký tự lạ
+  (`xdj_core_form_check_content`), kiểm xuống dòng cho trường vào header (`xdj_core_form_header_fields`), `xdj_core_form_email_ok`, trang
+  admin "Blocked submissions".
+- `xdj-core.php`: require file mới sau `forms.php`.
+- `includes/forms.php`: viết lại `xdj_core_form_guard()` (nonce → log + "hết phiên"; honeypot, thiếu tem, tem giả, quá nhanh → im lặng
+  + log; tem rỗng = tắt JS; tem quá 2 giờ → log + "hết phiên"); rate limit ghi log `rate`; bỏ thông báo "That was quick".
+- `includes/form-contact.php`, `includes/form-quote.php`: gọi kiểm nội dung (tên + message/notes), kiểm xuống dòng tên/email, lỗi mới
+  "Please enter your name on one line.", email phải hợp lệ nguyên văn.
+- `includes/form-newsletter.php`: kiểm xuống dòng + email nguyên văn.
+- `languages/xdj.pot` sinh lại (`wp i18n make-pot … --exclude=patterns-archived`): +19 msgid (trang chặn, lỗi một dòng), −1 ("That was quick").
+- Mới `qa/anti-bot/test-form-guards.php` (test của Builder, không phải test QA).
+
+### Theo bug
+
+- BOT-03: email có CR/LF, `%0D%0A`, ký tự điều khiển, hoặc `sanitize_email()` làm đổi chuỗi đã trim → lỗi ô email như email sai (không
+  làm sạch rồi nhận). Tên có xuống dòng → lỗi "một dòng". Kiểm trên POST thô vì `sanitize_text_field()` xóa `%0D%0A` trước khi kiểm.
+  Mỗi lượt có xuống dòng ghi log `header` một lần.
+- BOT-01: tên chứa URL/link, hoặc nội dung > 2 link (filter `xdj_core_form_max_links`, mặc định 2), ký tự điều khiển / private-use,
+  ≥ 3 ký tự định dạng vô hình (zero-width…; 1–2 cái là emoji ZWJ hoặc dán từ Word nên cho qua), chuỗi dấu kết hợp ≥ 4, chữ cái < 20 %
+  trong ≥ 20 ký tự → cảm ơn giả, không bản ghi, không email. Người thật dán 1–2 link vẫn gửi được (có trong test).
+- BOT-04: thiếu hẳn `xdj_ts` = bot (mọi form luôn in ô này, cả trang cache và trình duyệt tắt JS) → im lặng, log `stamp-missing`.
+  Tem không phải chuỗi / sai chữ ký → `stamp`. Ô rỗng = JS tắt → nhận như AKD: 0 link, gắn cờ `no_js`, honeypot + rate limit vẫn chạy.
+- BOT-02: Inquiries → "Blocked submissions" (`manage_options`, escape đủ): thời gian, form, lý do; option `xdj_core_form_blocked`
+  không autoload, tối đa 100 dòng; không lưu IP, nội dung, email. Action `xdj_core_form_blocked` cho ai muốn đếm thêm.
+- BOT-05: quá nhanh (< 3 s) → cảm ơn giả như AKD, bỏ "That was quick". Đánh đổi: ai tự điền và gửi trong 3 s sau khi tem về sẽ thấy
+  "cảm ơn" mà không có bản ghi – chấp nhận để giống AKD.
+- BOT-06: chỉ MXT (site này không đổi).
+
+### Tự kiểm
+
+- `bash scripts/wp.sh xe-dich-journal eval-file sites/xe-dich-journal/qa/anti-bot/test-form-guards.php` → "All 234 checks passed"
+  (mọi ca chặn: đúng câu trả lời, đúng lý do log, 0 bản ghi, 0 email; ca đối chứng 1–2 link/emoji/dấu tiếng Việt qua lớp chặn; log
+  ≤ 100 dòng, autoload off; trang admin chỉ cho `manage_options`, escape). Test không tạo bản ghi; dùng IP TEST-NET 198.51.100.x.
+- PHPCS (`"$WPP_PHP" vendor/bin/phpcs -q` trong sites/xe-dich-journal) exit 0; `php -l` OK; `check-php-log.sh xe-dich-journal` C-07 PASS.
+- Playwright (Chrome hệ thống) 1280: Subscribe với email đã có → "sent", không bản ghi mới; Contact thiếu đồng ý → lỗi, không bản ghi.
+  375: 1 lần Contact hợp lệ thật → xdj_inquiry #141 + `runtime/mail/xe-dich-journal/20261207-145926-52427.eml`. Console 0 lỗi.
+- Bản tĩnh: `STATIC_OUT=<tạm>/static/xe-dich-journal` (không ghi `static/xe-dich-journal`), 46 trang, 0 link lỗi; Contact + Subscribe
+  1280/375: gửi rỗng → lỗi ô, hợp lệ → hộp thành công + dòng Demo, console 0. Không cần sửa `static-demo.php` hay `shared/`.
+
+### Còn lại / ghi chú
+
+- Chờ người dùng duyệt xóa: #141 + email trên; các dòng test trong nhật ký chặn (không dữ liệu cá nhân). Ghi STATUS.md.
+- Test QA `qa/tests/xe-dich-journal.spec.ts`, `xe-dich-journal-cr01.spec.ts`, `xe-dich-journal-cr03.spec.ts` còn chờ "That was quick"
+  khi gửi ngay → giờ sẽ thấy cảm ơn giả. Builder không sửa test QA; QA cần cập nhật (chờ `xdj_status=sent`, không bản ghi mới).
+
 GATE: PASS

@@ -26,9 +26,9 @@ and scaled down to keep the files small.
 | --- | --- |
 | ![Luang Prabang story at 1280 px: breadcrumb, reading time, table of contents, "Trip at a glance" box, share buttons and related stories](docs/screenshots/story-1280.jpg) | ![Hanoi destination at 1280 px: trip info box and the "Plan this trip – request a free quote" form with the price estimate](docs/screenshots/destination-quote-form-1280.jpg) |
 
-## Live preview
+## Demo video
 
-Static preview (Vercel): https://xe-dich-journal.vercel.app/ – stories, destinations and pages only; comments, search, the quote form, the newsletter and the RSS feed run in the full WordPress build (see *Run it locally* in the [repository README](../../README.md)).
+Video: (người dùng bổ sung link sau khi quay)
 
 ## Layout
 

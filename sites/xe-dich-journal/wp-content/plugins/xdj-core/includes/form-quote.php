@@ -112,6 +112,25 @@ function xdj_core_today() {
 }
 
 /**
+ * Message after a quote request was sent: thank-you text, reference (when known) and reply time,
+ * from Settings → Xê Dịch Journal → Forms (BE-XDJ-07). Also used by the static demo (includes/static-demo.php).
+ *
+ * @param string $ref Reference such as XDJ-202642, or '' (hand-made URL: generic thank-you).
+ * @return string Plain text.
+ */
+function xdj_core_quote_success_message( $ref ) {
+	$success = array( (string) xdj_core_setting( 'quote_thanks' ) );
+	if ( '' !== (string) $ref ) {
+		/* translators: %s: reference number such as XDJ-202642. */
+		$success[] = sprintf( __( 'Your reference is %s.', 'xdj' ), $ref );
+	}
+	/* translators: %s: reply time from the settings, e.g. "within two working days". */
+	$success[] = sprintf( __( 'A local expert will reply %s.', 'xdj' ), xdj_core_setting( 'quote_reply' ) );
+
+	return trim( implode( ' ', $success ) );
+}
+
+/**
  * Print the quote form for a destination.
  *
  * @param int $destination_id Destination ID.
@@ -142,15 +161,7 @@ function xdj_core_quote_form( $destination_id ) {
 	$today    = xdj_core_today();
 	$max_date = wp_date( 'Y-m-d', strtotime( '+2 years' ) );
 
-	// Thank-you text and reply time from Settings → Xê Dịch Journal → Forms (BE-XDJ-07).
-	$success = array( (string) xdj_core_setting( 'quote_thanks' ) );
-	if ( $state['ref'] ) {
-		/* translators: %s: reference number such as XDJ-202642. */
-		$success[] = sprintf( __( 'Your reference is %s.', 'xdj' ), $state['ref'] );
-	}
-	/* translators: %s: reply time from the settings, e.g. "within two working days". */
-	$success[] = sprintf( __( 'A local expert will reply %s.', 'xdj' ), xdj_core_setting( 'quote_reply' ) );
-	$success   = trim( implode( ' ', $success ) );
+	$success = xdj_core_quote_success_message( $state['ref'] );
 
 	wp_enqueue_script( 'xdj-core-quote' );
 	?>
@@ -398,6 +409,8 @@ function xdj_core_quote_handle() {
 	);
 
 	xdj_core_form_guard( 'quote', $values );
+	xdj_core_form_check_content( 'quote', array( 'name' ), array( 'notes' ) );
+	$line_breaks = xdj_core_form_header_fields( 'quote', array( 'name', 'email' ) );
 
 	$destination_id = $values['destination_id'];
 	if ( ! xdj_core_is_live_destination( $destination_id ) ) {
@@ -408,6 +421,8 @@ function xdj_core_quote_handle() {
 	$len    = xdj_core_strlen( $values['name'] );
 	if ( 0 === $len ) {
 		$errors['name'] = __( 'Please enter your name.', 'xdj' );
+	} elseif ( in_array( 'name', $line_breaks, true ) ) {
+		$errors['name'] = __( 'Please enter your name on one line.', 'xdj' );
 	} elseif ( $len < 2 || $len > 80 ) {
 		$errors['name'] = __( 'Your name should be between 2 and 80 characters.', 'xdj' );
 	}
@@ -415,7 +430,7 @@ function xdj_core_quote_handle() {
 	$email = sanitize_email( $raw_email );
 	if ( '' === $raw_email ) {
 		$errors['email'] = __( 'Please enter your email address.', 'xdj' );
-	} elseif ( ! is_email( $email ) || $email !== $raw_email ) {
+	} elseif ( ! is_email( $email ) || $email !== $raw_email || ! xdj_core_form_email_ok( xdj_core_post_raw( 'email' ) ) ) {
 		$errors['email'] = __( 'Please enter a valid email address, like name@example.com.', 'xdj' );
 	}
 

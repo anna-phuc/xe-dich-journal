@@ -683,8 +683,12 @@ test.describe('FORMS CR-01.1/.2/.6 ca biên', () => {
     await page.goto('/contact/');
     await fillContact(page, { name: 'Speedy', email: 'speedy@example.com', message: longMsg, consent: true });
     await page.click('#xdj-contact-form button[type="submit"]');
-    await expect(page.locator('#xdj-contact-status')).toContainText('That was quick');
-    await expect(page.locator('#xdj-contact-name')).toHaveValue('Speedy');
+    // Anti-bot hardening 2026-12-07 (BOT-05): "too fast" is now a silent block (generic thank-you, no record, no mail),
+    // so the old "That was quick" message and the kept-values expectation no longer apply.
+    await page.waitForURL(/xdj_status=sent/);
+    await expect(page.locator('#xdj-contact-status')).toContainText('Thank you');
+    expect(inquiryCount(), 'quá nhanh: không bản ghi (chặn im lặng)').toBe(before);
+    expect(mailFiles().length, 'quá nhanh: không email').toBe(mails);
 
     // email sai nhiều dạng + giữ giá trị
     for (const bad of ['plainaddress', 'a@b', 'two@@example.com', 'sp ace@example.com', 'a@b.com\r\nBcc: x@y.com'.replace(/\r\n/g, ' ')]) {
@@ -761,7 +765,9 @@ test.describe('FORMS CR-01.1/.2/.6 ca biên', () => {
     await expect(page.locator('#xdj-sub-email-err')).toContainText('valid email');
     await expect(page.locator('#xdj-sub-email')).toHaveValue('not-an-email');
     await sub('x@y.com', { wait: false });
-    await expect(page.locator('#xdj-sub-status')).toContainText('That was quick');
+    // BOT-05: too fast = silent block, normal thank-you, nothing saved (checked by inquiryCount below).
+    await expect(page.locator('#xdj-sub-status')).toContainText('Thank you');
+    expect(inquiryCount(), 'quá nhanh: không bản ghi').toBe(before);
     await sub('bot-' + Date.now() + '@example.com', { hp: true });
     expect(inquiryCount()).toBe(before);
     await sub(email.toUpperCase());

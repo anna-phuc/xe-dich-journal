@@ -302,9 +302,6 @@ function xdj_core_print_meta_tags() {
 	}
 
 	$image = $post instanceof WP_Post ? xdj_core_featured_image( $post ) : array();
-	if ( ! $image ) {
-		$image = xdj_core_default_share_image();
-	}
 	if ( $image ) {
 		$tags['og:image']        = $image['url'];
 		$tags['og:image:width']  = (string) $image['width'];
@@ -349,30 +346,6 @@ function xdj_core_featured_image( $post ) {
 		'height' => (int) $src[2],
 		'alt'    => xdj_core_plain_text( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
 	);
-}
-
-/**
- * Share image for pages without a featured image of their own (home, archives, plain pages):
- * the featured (sticky) story's image, or the newest story's when no sticky story has one.
- *
- * @return array{url: string, width: int, height: int, alt: string}|array{} Empty when no story has an image.
- */
-function xdj_core_default_share_image() {
-	$args   = array(
-		'post_type'           => 'post',
-		'post_status'         => 'publish',
-		'posts_per_page'      => 1,
-		'ignore_sticky_posts' => true,
-		'no_found_rows'       => true,
-		'meta_key'            => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-	);
-	$sticky = array_filter( array_map( 'absint', (array) get_option( 'sticky_posts', array() ) ) );
-	$posts  = $sticky ? get_posts( $args + array( 'post__in' => $sticky ) ) : array();
-	if ( ! $posts ) {
-		$posts = get_posts( $args );
-	}
-
-	return $posts ? xdj_core_featured_image( $posts[0] ) : array();
 }
 
 /**

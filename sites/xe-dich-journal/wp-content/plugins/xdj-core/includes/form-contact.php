@@ -151,17 +151,21 @@ function xdj_core_contact_handle() {
 	$raw_email = trim( xdj_core_post( 'email' ) );
 
 	xdj_core_form_guard( 'contact', $values );
+	xdj_core_form_check_content( 'contact', array( 'name' ), array( 'message' ) );
+	$line_breaks = xdj_core_form_header_fields( 'contact', array( 'name', 'email' ) );
 
 	$errors = array();
 	$len    = xdj_core_strlen( $values['name'] );
 	if ( 0 === $len ) {
 		$errors['name'] = __( 'Please enter your name.', 'xdj' );
+	} elseif ( in_array( 'name', $line_breaks, true ) ) {
+		$errors['name'] = __( 'Please enter your name on one line.', 'xdj' );
 	} elseif ( $len < 2 || $len > 80 ) {
 		$errors['name'] = __( 'Your name should be between 2 and 80 characters.', 'xdj' );
 	}
 	if ( '' === $raw_email ) {
 		$errors['email'] = __( 'Please enter your email address.', 'xdj' );
-	} elseif ( ! is_email( $values['email'] ) || $values['email'] !== $raw_email ) {
+	} elseif ( ! is_email( $values['email'] ) || $values['email'] !== $raw_email || ! xdj_core_form_email_ok( xdj_core_post_raw( 'email' ) ) ) {
 		$errors['email'] = __( 'Please enter a valid email address, like name@example.com.', 'xdj' );
 	}
 	if ( ! isset( $topics[ $values['topic'] ] ) ) {

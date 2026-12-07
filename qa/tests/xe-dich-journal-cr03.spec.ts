@@ -38,7 +38,9 @@ test('CR-03.1 | endpoint form-token: Cache-Control no-store, 2 lần → 2 token
   expect(a.headers()['x-wp-super-cache']).toBeUndefined();
 });
 
-test('CR-03.1 | trang đã cache, gửi NGAY 3 form → bị chặn "That was quick", giữ giá trị, không bản ghi; 0 lỗi console', async ({ page }) => {
+// Cập nhật 2026-12-07 (BOT-05 chống bot): gửi quá nhanh nay bị chặn IM LẶNG — người dùng thấy lời cảm ơn chung (xdj_status=sent,
+// không mã tham chiếu), không bản ghi. Bỏ kỳ vọng "That was quick" và "giữ giá trị đã nhập" (form vẽ lại ở trạng thái thành công).
+test('CR-03.1 | trang đã cache, gửi NGAY 3 form → chặn im lặng (cảm ơn chung, không mã tham chiếu), không bản ghi; 0 lỗi console', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   // net::ERR_ABORTED = fetch của trang trước bị hủy vì test chuyển trang ngay (không phải lỗi thật); lỗi khác thì ghi.
@@ -52,8 +54,8 @@ test('CR-03.1 | trang đã cache, gửi NGAY 3 form → bị chặn "That was qu
   await page.locator('#xdj-sub-email').scrollIntoViewIfNeeded();
   await page.fill('#xdj-sub-email', `cr03-fast-${Date.now()}@example.com`);
   await page.click('#xdj-subscribe-form button[type="submit"]');
-  await expect(page).toHaveURL(/xdj_status=error.*#xdj-subscribe/);
-  await expect(page.locator('#xdj-sub-status')).toContainText('That was quick');
+  await expect(page).toHaveURL(/xdj_status=sent.*#xdj-subscribe/);
+  await expect(page.locator('#xdj-sub-status')).toContainText('Thank you');
 
   // Contact.
   await gotoCached(page, '/contact/', '#xdj-contact-form');
@@ -62,9 +64,8 @@ test('CR-03.1 | trang đã cache, gửi NGAY 3 form → bị chặn "That was qu
   await page.fill('#xdj-contact-message', 'Sending this the moment the cached page appears, which should be refused.');
   await page.check('#xdj-contact-consent');
   await page.click('#xdj-contact-form button[type="submit"]');
-  await expect(page).toHaveURL(/xdj_status=error.*#contact-form/);
-  await expect(page.locator('#xdj-contact-status')).toContainText('That was quick');
-  await expect(page.locator('#xdj-contact-name')).toHaveValue('Fast Fingers');
+  await expect(page).toHaveURL(/xdj_status=sent.*#contact-form/);
+  await expect(page.locator('#xdj-contact-status')).toContainText('Thank you');
 
   // Quote ở trang điểm đến.
   await gotoCached(page, '/destinations/hanoi/', '#xdj-quote-form');
@@ -73,8 +74,9 @@ test('CR-03.1 | trang đã cache, gửi NGAY 3 form → bị chặn "That was qu
   await page.fill('#xdj-quote-start-date', future(40));
   await page.check('#xdj-quote-consent');
   await page.click('#xdj-quote-form button[type="submit"]');
-  await expect(page).toHaveURL(/xdj_status=error.*#quote/);
-  await expect(page.locator('#xdj-quote-status')).toContainText('That was quick');
+  await expect(page).toHaveURL(/xdj_status=sent.*#quote/);
+  expect(page.url(), 'chặn im lặng không có mã tham chiếu').not.toContain('xdj_ref=');
+  await expect(page.locator('#xdj-quote-status')).toContainText('Thank you');
 
   expect(inquiryCount(), 'gửi ngay không tạo bản ghi').toBe(before);
   expect(tokenHeaders.length, 'mỗi trang có form gọi form-token').toBeGreaterThanOrEqual(3);

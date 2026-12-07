@@ -3,9 +3,11 @@
  * Shared form plumbing for the contact, newsletter and quote forms (CR-01).
  *
  * Flow: the form posts to admin-post.php → xdj_core_form_guard() checks the nonce, the honeypot,
- * the signed time trap (< 3 s = rejected; the stamp comes from the uncached REST route
- * GET /xdj/v1/form-token because pages are served from the WP Super Cache, CR-03; no stamp = JavaScript
- * off = accepted and flagged `no_js`) → the form handler validates → on success one private
+ * the signed time trap (< 3 s or stamp field missing/forged = silently dropped; the stamp comes from the
+ * uncached REST route GET /xdj/v1/form-token because pages are served from the WP Super Cache, CR-03; empty
+ * stamp = JavaScript off = accepted and flagged `no_js`) → xdj_core_form_check_content() drops links/odd
+ * characters (includes/form-bot-guard.php, block log in Inquiries → Blocked submissions)
+ * → the form handler validates → on success one private
  * `xdj_inquiry` is stored, the admin is notified with wp_mail() and the rate counter is bumped →
  * Post/Redirect/Get back to the page with `xdj_status=sent|error` and the form's #anchor.
  * On error the entered values and field errors travel in a short-lived, read-once transient (token in
@@ -324,6 +326,7 @@ function xdj_core_form_hidden_fields( $type ) {
 	printf( '<input type="hidden" name="xdj_return" value="%s">', esc_url( xdj_core_form_current_url() ) );
 	if ( function_exists( 'wpp_is_static_export' ) && wpp_is_static_export() ) {
 		echo '<input type="hidden" name="xdj_ts" value="">';
+		xdj_core_static_demo_mark( $type ); // Demo templates for this form go into the footer (includes/static-demo.php).
 	} else {
 		printf( '<input type="hidden" name="xdj_ts" value="" data-xdj-ts="%s">', esc_url( rest_url( 'xdj/v1/form-token' ) ) );
 		wp_enqueue_script( 'xdj-core-form-token' );
@@ -570,9 +573,20 @@ function xdj_core_form_field( $args ) {
 	}
 
 	if ( $args['error'] ) {
-		printf( '<p class="xdj-field__err" id="%s">%s</p>', esc_attr( $id . '-err' ), esc_html( $args['error'] ) );
+		echo xdj_core_form_error_html( $id . '-err', $args['error'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in xdj_core_form_error_html().
 	}
 	echo '</div>';
+}
+
+/**
+ * Error line under a field (also the template of the static demo, includes/static-demo.php).
+ *
+ * @param string $id      Element id (field id + "-err").
+ * @param string $message Error message (plain text).
+ * @return string HTML.
+ */
+function xdj_core_form_error_html( $id, $message ) {
+	return sprintf( '<p class="xdj-field__err" id="%s">%s</p>', esc_attr( $id ), esc_html( $message ) );
 }
 
 /**
@@ -994,29 +1008,45 @@ function xdj_core_rate_hit( $bucket = 'sent' ) {
 
 /**
  * Checks shared by every handler. Stops with a redirect when the request must not go further.
+ * Bot-looking requests are blocked silently (generic thank-you) and noted in the block log
+ * (includes/form-bot-guard.php, anti-bot audit 2026-12-07); nothing is stored before every check passed.
  *
- * - bad/expired nonce, or a time stamp older than 2 hours → error message code, nothing stored;
- * - honeypot filled or forged time stamp → pretend success (bots get no signal), nothing stored;
- * - sent less than 3 seconds after the stamp was issued (GET /xdj/v1/form-token, called when the page
- *   loads, so the check also works on pages served from the WP Super Cache; nonce, honeypot and
- *   signature are fine) → error, values kept (through xdj_core_form_fail(), so its limits apply);
- * - no stamp at all (JavaScript off) → accepted when the honeypot is empty; the handler's rate limit
- *   still applies and the inquiry is flagged `no_js` (CR-03).
+ * - bad/expired nonce, or a time stamp older than 2 hours → "session expired" message, nothing stored;
+ * - honeypot filled → silent block;
+ * - time-stamp field missing from the request (BOT-04) → silent block: every form prints the field, empty, so
+ *   only a hand-made request leaves it out (a browser without JavaScript still sends it, empty);
+ * - forged stamp (wrong format, signature or type) → silent block;
+ * - sent less than 3 seconds after the stamp was issued (GET /xdj/v1/form-token, called when the page loads,
+ *   so the check also works on pages served from the WP Super Cache) → silent block (BOT-05: no message
+ *   telling a bot about the threshold);
+ * - empty stamp (JavaScript off or the token request failed) → accepted like the An Khang Dental reference:
+ *   honeypot, the stricter content check (no link at all, see xdj_core_form_check_content()) and the rate
+ *   limit still apply, and the inquiry is flagged `no_js` (CR-03).
  *
  * @param string $type   Form type.
- * @param array  $values Sanitized values (kept when the form is sent too fast).
+ * @param array  $values Sanitized values (unused since the time trap blocks silently; kept for callers).
  * @return void
  */
-function xdj_core_form_guard( $type, $values ) {
+function xdj_core_form_guard( $type, $values = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- kept for the existing handler calls.
 	xdj_core_form_trusted( false );
 	xdj_core_form_no_js( false );
 
 	if ( ! wp_verify_nonce( xdj_core_post( '_xdj_nonce' ), 'xdj_core_form_' . $type ) ) {
+		xdj_core_form_log_block( $type, 'nonce' );
 		xdj_core_form_fail_code( $type, 'expired' );
 	}
 
 	if ( xdj_core_post_filled( 'xdj_website' ) ) {
-		xdj_core_form_redirect( $type, 'sent' );
+		xdj_core_form_block( $type, 'honeypot' );
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked above; presence/type check only.
+	if ( ! isset( $_POST['xdj_ts'] ) ) {
+		xdj_core_form_block( $type, 'stamp-missing' );
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- see above.
+	if ( ! is_string( $_POST['xdj_ts'] ) ) {
+		xdj_core_form_block( $type, 'stamp' );
 	}
 
 	// Empty stamp = JavaScript off (form-token.js fills it). A real visitor must not be blocked.
@@ -1031,22 +1061,23 @@ function xdj_core_form_guard( $type, $values ) {
 	$time  = preg_match( '/^\d{1,12}$/', $parts[0] ) ? (int) $parts[0] : 0;
 	$sig   = isset( $parts[1] ) ? $parts[1] : '';
 	if ( ! $time || ! hash_equals( xdj_core_form_stamp_sig( (string) $time ), $sig ) ) {
-		xdj_core_form_redirect( $type, 'sent' );
+		xdj_core_form_block( $type, 'stamp' );
 	}
 	$age = time() - $time;
 	if ( $age > xdj_core_form_stamp_ttl() ) {
+		xdj_core_form_log_block( $type, 'expired' );
 		xdj_core_form_fail_code( $type, 'expired' );
+	}
+	if ( $age < 3 ) {
+		xdj_core_form_block( $type, 'too-fast' );
 	}
 
 	xdj_core_form_trusted( true );
-
-	if ( $age < 3 ) {
-		xdj_core_form_fail( $type, $values, array( '_form' => __( 'That was quick! Please wait a few seconds and send the form again.', 'xdj' ) ) );
-	}
 }
 
 /**
- * Stop with an error when the visitor hit the rate limit.
+ * Stop with an error when the visitor hit the rate limit (a visible message: a person who sends many
+ * messages should know to wait). Logged as "rate".
  *
  * @param string $type   Form type.
  * @param array  $values Values to keep.
@@ -1054,6 +1085,7 @@ function xdj_core_form_guard( $type, $values ) {
  */
 function xdj_core_form_check_rate( $type, $values ) {
 	if ( xdj_core_rate_limited() ) {
+		xdj_core_form_log_block( $type, 'rate' );
 		xdj_core_form_fail( $type, $values, array( '_form' => __( 'Too many messages from your connection. Please wait ten minutes and try again.', 'xdj' ) ) );
 	}
 }
