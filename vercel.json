@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "static/xe-dich-journal"
+  "outputDirectory": "static/xe-dich-journal",
+  "redirects": [
+    {
+      "source": "/feed",
+      "destination": "/about-this-project/",
+      "permanent": false
+    },
+    {
+      "source": "/feed/",
+      "destination": "/about-this-project/",
+      "permanent": false
+    }
+  ]
 }
