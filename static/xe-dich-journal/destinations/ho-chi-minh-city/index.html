@@ -55,6 +55,254 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 /*# sourceURL=global-styles-inline-css */
 </style>
 
+<style id="xdj-core-form-controls-inline-css">
+/* Xê Dịch Journal – themed select + date picker (assets/js/form-controls.js, ported from the An Khang
+   Dental component, docs/form-controls-ux.md). Desktop / fine pointer only; touch devices keep the
+   native pickers (kept light by xdj-child forms.css: `color-scheme: only light` + `accent-color`).
+   XDJ styles its fields by element (`select`, `input[type="text"]`… in xdj-child main.css), not by class:
+   the combobox (a div) copies that look here (48 px, 1 px border-strong, radius 4, Inter 16/1.5, chevron,
+   focus = border text colour + 3 px focus ring offset 2 on keyboard focus, invalid = error border).
+   The date text field is an input[type="text"], so it gets the theme look by itself.
+   Several selectors repeat a class or add an attribute on purpose so they beat the theme's element
+   rules (`:focus-visible` with border-radius 2px, `h2`, `select:focus`). Nothing below 16 px (design.md). */
+
+/* ---------- tokens (declared on the component roots; popups live in <body><div role="note" style="background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center">Static preview – cart, checkout, forms, comments and search run only in the full WordPress build (see the demo video in the README).</div>) ---------- */
+.xdj-fc-select,
+.xdj-fc-date,
+.xdj-fc-pop {
+	--xdj-fc-accent: var(--xdj-accent, #b1471f);             /* selected day (white on it 5.5:1), today ring */
+	--xdj-fc-accent-strong: var(--xdj-accent-dark, #8f3a18); /* check mark, selected option, icons, Today/Clear (7.6:1 on white, 6.3:1 on hover) */
+	--xdj-fc-on-accent: #fff;
+	--xdj-fc-hover: var(--xdj-surface-alt, #f1ebdd);         /* hover / active option, hovered day (text 13.5:1) */
+	--xdj-fc-bg: var(--xdj-surface, #fff);                    /* same white as the inputs */
+	--xdj-fc-text: var(--xdj-text, #24211e);
+	--xdj-fc-muted: var(--xdj-text-muted, #5c564e);           /* 7.0:1 on white */
+	--xdj-fc-border: var(--xdj-border, #ddd5c4);              /* popup outline, dividers (decorative) */
+	--xdj-fc-border-strong: var(--xdj-border-strong, #8a8276); /* field border, as the inputs */
+	--xdj-fc-focus: var(--xdj-focus, #1f5fbf);
+	--xdj-fc-error: var(--xdj-error, #a32a2a);
+	--xdj-fc-radius: var(--xdj-r-sm, 4px);                    /* inputs, list, options, buttons */
+	--xdj-fc-radius-pop: var(--xdj-r-md, 8px);                /* date dialog (card radius) */
+	--xdj-fc-shadow: 0 12px 28px rgba(36, 33, 30, 0.14);
+	--xdj-fc-font: var(--xdj-f-body, Inter, system-ui, sans-serif);
+	--xdj-fc-font-head: var(--xdj-f-head, Fraunces, Georgia, serif);
+	--xdj-fc-ease: ease-out;
+	--xdj-fc-z: 9990;                                         /* above the sticky header (z 100) */
+	color-scheme: only light;
+}
+
+/* ---------- A. select: wrapper, visible combobox, hidden native select ---------- */
+.xdj-fc-select { position: relative; }
+.xdj-fc-select > select.xdj-fc-native {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+/* Same box as the theme's `select` (main.css): 48 px, padding 12/14, 1 px border-strong, radius 4. */
+.xdj-fc-select > .xdj-fc-select__button.xdj-fc-select__button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	margin: 0;
+	padding: 12px 44px 12px 14px;
+	font: 400 16px / 1.5 var(--xdj-fc-font);
+	color: var(--xdj-fc-text);
+	background: var(--xdj-fc-bg);
+	border: 1px solid var(--xdj-fc-border-strong);
+	border-radius: var(--xdj-fc-radius);
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.xdj-fc-select__value { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xdj-fc-select__button.is-placeholder .xdj-fc-select__value { color: var(--xdj-fc-muted); }
+/* Chevron as the theme's select (20 px, stroke 1.75, 14 px from the right), in the text colour; turns over while open. */
+.xdj-fc-select__button::after {
+	content: "";
+	position: absolute;
+	right: 14px;
+	top: 50%;
+	width: 20px;
+	height: 20px;
+	margin-top: -10px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+	transition: transform 0.15s var(--xdj-fc-ease);
+}
+.xdj-fc-select.is-open .xdj-fc-select__button::after { transform: rotate(180deg); }
+/* Error state as `.xdj-field--invalid select` (forms.css). */
+.xdj-fc-select > .xdj-fc-select__button.xdj-fc-select__button[aria-invalid="true"],
+.xdj-field--invalid .xdj-fc-select > .xdj-fc-select__button.xdj-fc-select__button {
+	border-color: var(--xdj-fc-error);
+	box-shadow: inset 0 0 0 1px var(--xdj-fc-error);
+}
+/* Focus as the theme's fields: border in the text colour; the 3 px ring on keyboard focus (as select:focus-visible). */
+.xdj-fc-select > .xdj-fc-select__button.xdj-fc-select__button[role="combobox"]:focus,
+.xdj-fc-select.is-open > .xdj-fc-select__button.xdj-fc-select__button[role="combobox"] {
+	border-color: var(--xdj-fc-text);
+	outline: 0;
+}
+.xdj-fc-select > .xdj-fc-select__button.xdj-fc-select__button[role="combobox"]:focus-visible {
+	outline: 3px solid var(--xdj-fc-focus);
+	outline-offset: 2px;
+	border-radius: var(--xdj-fc-radius);
+}
+.xdj-fc-select > .xdj-fc-select__button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.6; }
+
+/* ---------- shared popup ---------- */
+.xdj-fc-pop {
+	position: absolute;
+	z-index: var(--xdj-fc-z);
+	box-sizing: border-box;
+	margin: 0;
+	background: var(--xdj-fc-bg);
+	color: var(--xdj-fc-text);
+	border: 1px solid var(--xdj-fc-border-strong);
+	border-radius: var(--xdj-fc-radius);
+	box-shadow: var(--xdj-fc-shadow);
+	font-family: var(--xdj-fc-font);
+	font-size: 16px;
+	line-height: 1.5;
+	text-align: left;
+}
+.xdj-fc-pop[hidden] { display: none; }
+/* Entry animation (re-runs every time the popup is shown, because it comes back from display:none). */
+.xdj-fc-pop:not([hidden]) { animation: xdj-fc-in 0.14s var(--xdj-fc-ease); }
+.xdj-fc-pop.is-above:not([hidden]) { animation-name: xdj-fc-in-up; }
+@keyframes xdj-fc-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes xdj-fc-in-up { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- listbox ---------- */
+.xdj-fc-listbox {
+	max-height: 320px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 4px;
+	outline: 0;
+}
+.xdj-fc-option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 10px 12px;
+	border-radius: var(--xdj-fc-radius);
+	cursor: pointer;
+	color: var(--xdj-fc-text);
+}
+.xdj-fc-option__check { flex: none; width: 18px; height: 18px; }
+.xdj-fc-option[aria-selected="true"] { font-weight: 600; color: var(--xdj-fc-accent-strong); }
+.xdj-fc-option[aria-selected="true"] .xdj-fc-option__check {
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+.xdj-fc-option.is-placeholder { color: var(--xdj-fc-muted); }
+/* Active option (mouse over it, or moved to with the keyboard): tinted; with the keyboard also ringed. */
+.xdj-fc-option.is-active { background: var(--xdj-fc-hover); }
+.xdj-fc-listbox[data-input="keyboard"] .xdj-fc-option.is-active { box-shadow: inset 0 0 0 2px var(--xdj-fc-focus); }
+.xdj-fc-option[aria-disabled="true"] { color: var(--xdj-fc-muted); opacity: 0.55; cursor: not-allowed; background: none; }
+.xdj-fc-group + .xdj-fc-group,
+.xdj-fc-option + .xdj-fc-group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--xdj-fc-border); }
+.xdj-fc-group__label { padding: 6px 12px; font-size: 16px; font-weight: 600; color: var(--xdj-fc-muted); }
+
+/* ---------- B. date field (input[type="text"] → theme look; room for the calendar button) ---------- */
+.xdj-fc-date { position: relative; }
+.xdj-fc-date > input.xdj-fc-date__input.xdj-fc-date__input { padding-right: 52px; }
+.xdj-fc-date > .xdj-fc-date__input::placeholder { color: var(--xdj-fc-muted); opacity: 1; }
+.xdj-fc-date > button.xdj-fc-date__toggle {
+	position: absolute;
+	top: 50%;
+	right: 2px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: -22px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--xdj-fc-radius);
+	background: transparent;
+	color: var(--xdj-fc-accent-strong);
+	cursor: pointer;
+	transition: background-color 0.15s var(--xdj-fc-ease);
+}
+.xdj-fc-date > button.xdj-fc-date__toggle:is(:hover, :focus) { background: var(--xdj-fc-hover); color: var(--xdj-fc-accent-strong); }
+.xdj-fc-date > button.xdj-fc-date__toggle:focus-visible { outline: 3px solid var(--xdj-fc-focus); outline-offset: 0; border-radius: var(--xdj-fc-radius); box-shadow: none; }
+.xdj-fc-date > button.xdj-fc-date__toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.xdj-fc-date svg,
+.xdj-fc-dialog svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.xdj-fc-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ---------- date dialog ---------- */
+.xdj-fc-dialog { width: 328px; max-width: calc(100vw - 16px); padding: 16px; border-radius: var(--xdj-fc-radius-pop); overflow-y: auto; }
+.xdj-fc-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+/* Month title in the heading font (Fraunces), like the site's headings. */
+.xdj-fc-dialog h2.xdj-fc-dialog__title { flex: 1; margin: 0; font-family: var(--xdj-fc-font-head); font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--xdj-fc-text); text-align: center; }
+.xdj-fc-dialog button.xdj-fc-dialog__nav,
+.xdj-fc-dialog button.xdj-fc-dialog__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	margin: 0;
+	border: 1px solid var(--xdj-fc-border);
+	border-radius: var(--xdj-fc-radius);
+	background: var(--xdj-fc-bg);
+	color: var(--xdj-fc-accent-strong);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.15s var(--xdj-fc-ease), border-color 0.15s var(--xdj-fc-ease);
+}
+.xdj-fc-dialog button.xdj-fc-dialog__nav { width: 40px; padding: 0; }
+.xdj-fc-dialog button.xdj-fc-dialog__link { min-width: 44px; padding: 0 14px; border-color: transparent; }
+.xdj-fc-dialog button:is(.xdj-fc-dialog__nav, .xdj-fc-dialog__link):is(:hover, :focus) { background: var(--xdj-fc-hover); border-color: var(--xdj-fc-border); color: var(--xdj-fc-accent-strong); }
+.xdj-fc-dialog button:is(.xdj-fc-dialog__nav, .xdj-fc-dialog__link):focus-visible { outline: 3px solid var(--xdj-fc-focus); outline-offset: 1px; border-radius: var(--xdj-fc-radius); box-shadow: none; }
+.xdj-fc-dialog button.xdj-fc-dialog__nav[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; background: var(--xdj-fc-bg); }
+.xdj-fc-dialog__foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--xdj-fc-border); }
+
+/* Grid: 7 × 6 cells of 40 px. */
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 16px; background: none; }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid :is(th, td) { padding: 0; border: 0; background: none; line-height: 40px; height: 40px; text-align: center; vertical-align: middle; }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid th { font-size: 16px; font-weight: 600; line-height: 32px; height: 32px; color: var(--xdj-fc-muted); }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[data-date] { border-radius: var(--xdj-fc-radius); cursor: pointer; color: var(--xdj-fc-text); }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[data-date]:hover { background: var(--xdj-fc-hover); }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[aria-current="date"] { font-weight: 700; box-shadow: inset 0 0 0 2px var(--xdj-fc-accent); }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[aria-disabled="true"] { color: var(--xdj-fc-muted); opacity: 0.5; text-decoration: line-through; cursor: not-allowed; background: none; }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[aria-selected="true"] { background: var(--xdj-fc-accent); color: var(--xdj-fc-on-accent); font-weight: 700; }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[aria-selected="true"][aria-current="date"] { box-shadow: inset 0 0 0 2px var(--xdj-fc-accent), inset 0 0 0 4px var(--xdj-fc-on-accent); }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[tabindex]:focus { outline: 0; }
+.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[tabindex]:focus-visible { outline: 3px solid var(--xdj-fc-focus); outline-offset: 1px; border-radius: var(--xdj-fc-radius); position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+	.xdj-fc-pop:not([hidden]),
+	.xdj-fc-pop.is-above:not([hidden]) { animation: none; }
+	.xdj-fc-select__button::after,
+	.xdj-fc-date > button.xdj-fc-date__toggle,
+	.xdj-fc-dialog button { transition: none; }
+}
+
+@media (forced-colors: active) {
+	.xdj-fc-option.is-active,
+	.xdj-fc-dialog table.xdj-fc-grid.xdj-fc-grid td[aria-selected="true"] { outline: 2px solid Highlight; }
+	.xdj-fc-select__button::after,
+	.xdj-fc-option[aria-selected="true"] .xdj-fc-option__check { background: CanvasText; }
+}
+
+/*# sourceURL=https://xe-dich-journal.vercel.app/wp-content/plugins/xdj-core/assets/css/form-controls.css */
+</style>
 <link rel='stylesheet' id='xdj-child-css' href='/wp-content/themes/xdj-child/assets/css/main.min.css' media='all' />
 <link rel='stylesheet' id='xdj-child-forms-css' href='/wp-content/themes/xdj-child/assets/css/forms.min.css' media='all' />
 <meta name="generator" content="WordPress 7.1.5" />
@@ -69,7 +317,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 </style>
 </head>
 
-<body class="wp-singular destination-template-default single single-destination postid-24 wp-embed-responsive wp-theme-generatepress wp-child-theme-xdj-child right-sidebar nav-float-right separate-containers header-aligned-left dropdown-hover featured-image-active"><div role="note" style="background:#111;color:#fff;font:14px/1.5 system-ui,sans-serif;padding:8px 16px;text-align:center">Static preview – cart, checkout, forms, comments and search run only in the full WordPress build (see the demo video in the README).</div>
+<body class="wp-singular destination-template-default single single-destination postid-24 wp-embed-responsive wp-theme-generatepress wp-child-theme-xdj-child right-sidebar nav-float-right separate-containers header-aligned-left dropdown-hover featured-image-active">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="xdj-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="xdj-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="xdj-i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="xdj-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="xdj-i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="xdj-i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></symbol><symbol id="xdj-i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="xdj-i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol><symbol id="xdj-i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol><symbol id="xdj-i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="xdj-i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="xdj-i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><path d="M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1"/></symbol><symbol id="xdj-i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol></svg>
 <a class="xdj-skip" href="#main">Skip to content</a>
 
@@ -224,10 +472,10 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 </div>
 	<div class="xdj-quote__form">
 		<div id="xdj-quote-status" class="xdj-form-status" role="status" aria-live="polite"></div>		<form class="xdj-form" id="xdj-quote-form" action="/wp-admin/admin-post.php" method="post" novalidate data-cost-per-day="55">
-			<input type="hidden" name="action" value="xdj_core_quote"><input type="hidden" id="_xdj_nonce" name="_xdj_nonce" value="761b3092a0" /><input type="hidden" name="xdj_return" value="/destinations/ho-chi-minh-city/"><input type="hidden" name="xdj_ts" value=""><div class="xdj-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="xdj-quote-website">Leave this field empty</label><input type="text" id="xdj-quote-website" name="xdj_website" value="" tabindex="-1" autocomplete="off"></div>			<input type="hidden" name="destination_id" value="24">
+			<input type="hidden" name="action" value="xdj_core_quote"><input type="hidden" id="_xdj_nonce" name="_xdj_nonce" value="e65f2a2b7a" /><input type="hidden" name="xdj_return" value="/destinations/ho-chi-minh-city/"><input type="hidden" name="xdj_ts" value=""><div class="xdj-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="xdj-quote-website">Leave this field empty</label><input type="text" id="xdj-quote-website" name="xdj_website" value="" tabindex="-1" autocomplete="off"></div>			<input type="hidden" name="destination_id" value="24">
 			<p class="xdj-form-note">Fields marked * are required.</p>
 			<div class="xdj-form__row">
-				<div class="xdj-field"><label for="xdj-quote-name">Name<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="text" id="xdj-quote-name" name="name" value="" autocomplete="name" maxlength="80" required></div><div class="xdj-field"><label for="xdj-quote-email">Email<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="email" id="xdj-quote-email" name="email" value="" autocomplete="email" maxlength="100" required></div><div class="xdj-field"><label for="xdj-quote-phone">Phone (optional)</label><input type="tel" id="xdj-quote-phone" name="phone" value="" autocomplete="tel" maxlength="20"></div><div class="xdj-field"><label for="xdj-quote-start-date">Start date<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="date" id="xdj-quote-start-date" name="start_date" value="" min="2026-12-06" max="2028-12-06" required></div>			</div>
+				<div class="xdj-field"><label for="xdj-quote-name">Name<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="text" id="xdj-quote-name" name="name" value="" autocomplete="name" maxlength="80" required></div><div class="xdj-field"><label for="xdj-quote-email">Email<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="email" id="xdj-quote-email" name="email" value="" autocomplete="email" maxlength="100" required></div><div class="xdj-field"><label for="xdj-quote-phone">Phone (optional)</label><input type="tel" id="xdj-quote-phone" name="phone" value="" autocomplete="tel" maxlength="20"></div><div class="xdj-field"><label for="xdj-quote-start-date">Start date<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="date" id="xdj-quote-start-date" name="start_date" value="" min="2026-12-07" max="2028-12-07" required></div>			</div>
 			<div class="xdj-form__row xdj-form__row--3">
 				<div class="xdj-field"><label for="xdj-quote-days">Trip length (days)<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="number" id="xdj-quote-days" name="days" value="7" min="1" max="30" step="1" inputmode="numeric" required></div><div class="xdj-field"><label for="xdj-quote-adults">Adults<span class="xdj-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span></label><input type="number" id="xdj-quote-adults" name="adults" value="2" min="1" max="12" step="1" inputmode="numeric" required></div><div class="xdj-field"><label for="xdj-quote-children">Children</label><input type="number" id="xdj-quote-children" name="children" value="0" min="0" max="8" step="1" inputmode="numeric"></div>			</div>
 			<div class="xdj-field"><label for="xdj-quote-budget">Budget per person</label><select id="xdj-quote-budget" name="budget"><option value="" selected='selected'>No preference</option><option value="under-500">Under $500</option><option value="500-1000">$500–1,000</option><option value="1000-2000">$1,000–2,000</option><option value="2000-plus">$2,000+</option></select></div>			<fieldset class="xdj-field xdj-fieldset">
@@ -331,5 +579,10 @@ var xdjQuote = {"template":"Estimated from $%s \u2013 a local expert will confir
 //# sourceURL=xdj-core-quote-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="xdj-core-quote-js" src="/wp-content/plugins/xdj-core/assets/js/quote.js"></script>
+<script id="xdj-core-form-controls-js-before">
+window.xdjFormControls = {"dateOrder":"mdy","dateSeparator":"\/","weekStart":1,"popupHost":"main","i18n":{"placeholder":"MM\/DD\/YYYY","format":"Type the date as MM\/DD\/YYYY, or use the calendar button.","choose":"Choose date","change":"Change date, %s","dialog":"Choose date","prevMonth":"Previous month","nextMonth":"Next month","today":"Today","clear":"Clear"}};
+//# sourceURL=xdj-core-form-controls-js-before
+</script>
+<script data-wp-strategy="defer" defer id="xdj-core-form-controls-js" src="/wp-content/plugins/xdj-core/assets/js/form-controls.js"></script>
 </body>
 </html>

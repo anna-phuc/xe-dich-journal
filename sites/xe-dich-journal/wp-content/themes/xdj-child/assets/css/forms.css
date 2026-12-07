@@ -9,6 +9,25 @@
 	gap: var(--xdj-s3);
 }
 
+/* Native pickers (phones/tablets keep them; desktop gets xdj-core form-controls.js): always light, ticks
+   and day highlights in the brand colour – never the dark system popup of a dark-mode OS. */
+.xdj-form {
+	color-scheme: only light;
+	accent-color: var(--xdj-accent-dark);
+}
+
+.xdj-form input[type="date"] {
+	text-align: left;
+}
+
+.xdj-form input[type="date"]::-webkit-date-and-time-value {
+	text-align: left;
+}
+
+.xdj-form input[type="date"]::-webkit-calendar-picker-indicator {
+	cursor: pointer;
+}
+
 .xdj-form > .xdj-btn {
 	justify-self: start;
 }

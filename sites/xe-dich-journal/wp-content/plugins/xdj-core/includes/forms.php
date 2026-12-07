@@ -165,6 +165,132 @@ function xdj_core_register_form_token_script() {
 }
 add_action( 'wp_enqueue_scripts', 'xdj_core_register_form_token_script' );
 
+/*
+ * Themed select + date picker (assets/js/form-controls.js + assets/css/form-controls.css), ported from
+ * the An Khang Dental component (docs/form-controls-ux.md in the project root). Desktop with a fine
+ * pointer only; phones/tablets keep the native pickers (kept light by xdj-child forms.css). Without
+ * JavaScript the native fields work as before, and the server validates every value as before.
+ */
+
+/**
+ * Register the form-controls stylesheet and script. The stylesheet goes into <head> on pages known to
+ * print a form with a select or a date field (core may inline it, it is small); the script and,
+ * anywhere else, the stylesheet are enqueued by xdj_core_form_field() when such a field is printed.
+ *
+ * @return void
+ */
+function xdj_core_register_form_controls() {
+	$css = XDJ_CORE_DIR . 'assets/css/form-controls.css';
+	$js  = XDJ_CORE_DIR . 'assets/js/form-controls.js';
+
+	wp_register_style(
+		'xdj-core-form-controls',
+		plugins_url( 'assets/css/form-controls.css', XDJ_CORE_FILE ),
+		array(),
+		XDJ_CORE_VERSION . '.' . ( file_exists( $css ) ? (string) filemtime( $css ) : '0' )
+	);
+	if ( file_exists( $css ) ) {
+		wp_style_add_data( 'xdj-core-form-controls', 'path', $css );
+	}
+
+	wp_register_script(
+		'xdj-core-form-controls',
+		plugins_url( 'assets/js/form-controls.js', XDJ_CORE_FILE ),
+		array(),
+		XDJ_CORE_VERSION . '.' . ( file_exists( $js ) ? (string) filemtime( $js ) : '0' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_add_inline_script( 'xdj-core-form-controls', 'window.xdjFormControls = ' . wp_json_encode( xdj_core_form_controls_config() ) . ';', 'before' );
+
+	/**
+	 * Whether to load the form-controls stylesheet in <head> on this page.
+	 *
+	 * @param bool $load Default: the page prints the contact form or a trip quote form.
+	 */
+	if ( apply_filters( 'xdj_core_enqueue_form_controls', xdj_core_page_has_field_form() ) ) {
+		wp_enqueue_style( 'xdj-core-form-controls' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'xdj_core_register_form_controls' );
+
+/**
+ * Whether the current page prints a form with a select or a date field: the trip quote form (under
+ * every destination, or the quote/plan-trip blocks and shortcode) or the contact form (topic select).
+ *
+ * @return bool
+ */
+function xdj_core_page_has_field_form() {
+	if ( is_singular( 'destination' ) ) {
+		return true;
+	}
+
+	$post = is_singular() ? get_queried_object() : null;
+	if ( ! $post instanceof WP_Post ) {
+		return false;
+	}
+
+	foreach ( array( 'xdj/contact-form', 'xdj/quote-form', 'xdj/plan-trip' ) as $block ) {
+		if ( has_block( $block, $post ) ) {
+			return true;
+		}
+	}
+
+	return has_shortcode( $post->post_content, 'xdj_contact_form' ) || has_shortcode( $post->post_content, 'xdj_quote_form' );
+}
+
+/**
+ * Settings and strings for form-controls.js (window.xdjFormControls).
+ *
+ * @return array
+ */
+function xdj_core_form_controls_config() {
+	$config = array(
+		// Typed / shown date: month, day, year with "/" (en_US); the submitted value is always YYYY-MM-DD.
+		'dateOrder'     => 'mdy',
+		'dateSeparator' => '/',
+		'weekStart'     => (int) get_option( 'start_of_week', 1 ),
+		// Popups go into the form's <main> (a plain, static element on every XDJ template), not <body>, so
+		// the open list stays inside a landmark (axe "region").
+		'popupHost'     => 'main',
+		'i18n'          => array(
+			'placeholder' => _x( 'MM/DD/YYYY', 'date field placeholder, same order as the typed date', 'xdj' ),
+			'format'      => __( 'Type the date as MM/DD/YYYY, or use the calendar button.', 'xdj' ),
+			'choose'      => __( 'Choose date', 'xdj' ),
+			/* translators: %s: selected date such as "Monday, December 14, 2026". */
+			'change'      => __( 'Change date, %s', 'xdj' ),
+			'dialog'      => __( 'Choose date', 'xdj' ),
+			'prevMonth'   => __( 'Previous month', 'xdj' ),
+			'nextMonth'   => __( 'Next month', 'xdj' ),
+			'today'       => __( 'Today', 'xdj' ),
+			'clear'       => __( 'Clear', 'xdj' ),
+		),
+	);
+
+	/**
+	 * Filter the form-controls settings (date order mdy|dmy|ymd, separator, week start, strings).
+	 *
+	 * @param array $config Settings.
+	 */
+	return (array) apply_filters( 'xdj_core_form_controls_config', $config );
+}
+
+/**
+ * Enqueue the form controls (called for every select/date field printed by xdj_core_form_field()).
+ *
+ * @return void
+ */
+function xdj_core_form_controls_enqueue() {
+	if ( wp_style_is( 'xdj-core-form-controls', 'registered' ) && ! wp_style_is( 'xdj-core-form-controls', 'enqueued' ) ) {
+		wp_enqueue_style( 'xdj-core-form-controls' );
+	}
+	if ( wp_script_is( 'xdj-core-form-controls', 'registered' ) && ! wp_script_is( 'xdj-core-form-controls', 'enqueued' ) ) {
+		wp_enqueue_script( 'xdj-core-form-controls' );
+	}
+}
+
 /**
  * Whether the request being handled came without a stamp (JavaScript off): set by the guard and
  * stored on the inquiry as `no_js`, so the owner can tell these apart.
@@ -371,6 +497,11 @@ function xdj_core_form_field( $args ) {
 	);
 	$config = xdj_core_form_config( $args['form'] );
 	$id     = $config['prefix'] . '-' . str_replace( '_', '-', $args['name'] );
+
+	// Themed select / date picker on desktop (progressive enhancement, see xdj_core_register_form_controls()).
+	if ( in_array( $args['type'], array( 'select', 'date' ), true ) ) {
+		xdj_core_form_controls_enqueue();
+	}
 
 	$described = array();
 	if ( $args['hint'] ) {

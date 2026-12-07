@@ -460,4 +460,49 @@ Script tạm ngoài repo (`wp eval-file`, mô phỏng lưu từ admin; tắt rev
 - Token chỉ thay ở nội dung block (render_block); văn bản thô (meta description tự sinh từ nội dung, nếu có) lấy chữ đang lưu trong span – trang Contact có excerpt riêng nên không ảnh hưởng.
 - Bản tĩnh `static/xe-dich-journal/` cần xuất lại (HTML front không đổi; chỉ `ver=` của asset xdj-core đổi 0.5.0 → 0.6.0).
 
+## Form controls (2026-12-07) – dropdown + date picker theo theme (port từ An Khang Dental)
+
+Vấn đề: `<select>` native trên Chrome macOS mở menu hệ thống nền đen, đè lên ô; lịch `type=date` nền đen. Bản mẫu đã duyệt: `sites/an-khang-dental/…/akd-core` + `docs/form-controls-ux.md`.
+
+### Field tìm thấy ở front end (quét HTML 43 URL trong `qa/urls/xe-dich-journal*.json`, có `?fcscan=1`)
+
+| Trang | Field | Ghi chú |
+| --- | --- | --- |
+| `/contact/` (block `xdj/contact-form`) | `select#xdj-contact-topic` (Topic, không bắt buộc) | |
+| 6 trang `/destinations/<slug>/` (block `xdj/plan-trip` → `xdj_core_quote_form()`) | `select#xdj-quote-budget` (Budget, "No preference" = placeholder value rỗng), `input[type=date]#xdj-quote-start-date` (bắt buộc, `min` = hôm nay, `max` = +2 năm) | `min`/`max` đã in sẵn trên input từ PHP, cùng phép tính `xdj_core_today()` / `wp_date( '+2 years' )` mà server dùng để kiểm – không có thứ/ngày đóng cửa nên không cần `data-xdj-fc-closed-days`. Server validate giữ nguyên. |
+| Không có ở: trang chủ (Subscribe chỉ email), bài, archive, search, 404, About, Privacy | – | Ô lọc/sắp xếp không có ở front end. `select` trong wp-admin (meta box destination, lọc Inquiries) không đụng – script không nạp ở admin. |
+
+### File tạo / sửa
+
+| File | Việc |
+| --- | --- |
+| `wp-content/plugins/xdj-core/assets/js/form-controls.js` (mới) | Chép từ AKD; `var NS = 'xdj'` → class `xdj-fc-*`, `data-xdj-fc*`, `window.xdjFormControls`. Thêm 2 điểm (ghi trong chú thích đầu file): `popupHost()` – cấu hình `popupHost: 'main'` đặt list/lịch vào `<main>` thay vì `<body>` (axe best-practice `region` báo list mở nằm ngoài landmark; `<main id="main">` của XDJ là phần tử tĩnh, không overflow/transform nên không bị cắt); `place()` tính tọa độ theo `offsetParent` (đúng cả khi host có position). Mặc định vẫn `<body>` như AKD. |
+| `wp-content/plugins/xdj-core/assets/css/form-controls.css` (mới) | Token `--xdj-fc-*` map sang biến XDJ: accent `--xdj-accent` #B1471F (ngày chọn, chữ trắng 5.5:1), accent-strong `--xdj-accent-dark` #8F3A18 (dấu ✓, icon, Today/Clear; 7.6:1 trên trắng, 6.3:1 trên hover), hover `--xdj-surface-alt`, nền `--xdj-surface` (trắng như input), viền ô `--xdj-border-strong`, focus `--xdj-focus` 3 px offset 2, radius 4 (input) / 8 (dialog), Inter cho ô + list, Fraunces cho tiêu đề tháng, lỗi `--xdj-error`. XDJ style field theo **thẻ** (`select`, `input[type=text]`) chứ không theo class → combobox (div) tự chép đúng hộp của `select` trong main.css (48 px min, padding 12/14, viền 1 px, chevron 20 px stroke 1.75 cách phải 14 px; focus = viền màu chữ + vòng 3 px khi dùng phím; `.xdj-field--invalid`/`aria-invalid` = viền đỏ + inset). Ô ngày là `input[type=text]` nên tự ăn style theme. Mọi chữ ≥ 16 px (design.md). |
+| `wp-content/plugins/xdj-core/includes/forms.php` | `xdj_core_register_form_controls()` (đăng ký style + script `defer` footer, `wp_add_inline_script` `window.xdjFormControls` trước script, `wp_style_add_data path` → core inline CSS vào `<head>`), `xdj_core_page_has_field_form()` (destination / block contact-form, quote-form, plan-trip / shortcode), `xdj_core_form_controls_config()` (mdy, "/", `start_of_week`, `popupHost: 'main'`, 9 chuỗi `__()` text domain `xdj`; filter `xdj_core_form_controls_config`, `xdj_core_enqueue_form_controls`), `xdj_core_form_controls_enqueue()`; `xdj_core_form_field()` tự enqueue khi in field `select`/`date`. |
+| `wp-content/themes/xdj-child/assets/css/forms.css` (+ `forms.min.css` sinh lại bằng `node sites/xe-dich-journal/tools/minify-css.mjs`; `main.min.css` sinh lại, main.css không đổi) | `.xdj-form { color-scheme: only light; accent-color: var(--xdj-accent-dark) }` + date native căn trái, con trỏ trên icon – picker native trên điện thoại/tablet luôn sáng kể cả OS dark. |
+| `wp-content/plugins/xdj-core/languages/xdj.pot` | Sinh lại (`wp i18n make-pot`), 388 → 396 msgid. |
+
+### Tự kiểm (lệnh + kết quả)
+
+- Enqueue (curl `?fc=1`, bỏ qua WP Super Cache): `/contact/`, `/destinations/hanoi/` có `<style id="xdj-core-form-controls-inline-css">` trong `<head>`, `window.xdjFormControls` + `<script … defer id="xdj-core-form-controls-js">`; `/`, `/three-days-in-hanoi/`, `/about/` không có gì. Mọi trang 200.
+- Playwright (script tạm ngoài repo, Chrome, OS `colorScheme: dark`) – **52/52 PASS, 0 lỗi/cảnh báo console, 0 pageerror**:
+  - 1280: combobox + ô ngày giống input (cao 50, viền `rgb(138,130,118)` 1 px, radius 4, Inter 16/400, nền trắng, padding 14); list mở dưới ô, cùng trái, cùng rộng, nền trắng; gần đáy cửa sổ thì lật lên; label click → focus combobox; select thật `aria-hidden`, `tabindex=-1`; `aria-invalid`/`aria-describedby` chép sang (viền đỏ `rgb(163,42,42)`); `select.value = …` và `form.reset()` cập nhật hiển thị.
+  - Bàn phím select: Home, ↓, End, Esc (không đổi), Enter mở, ↑+Enter chọn, Space mở, gõ "n" → "No preference", Tab chọn + đóng + đi tiếp, Shift+Tab, Alt+↓ / Alt+↑; vòng focus 3 px `#1F5FBF` offset 2 + viền màu chữ.
+  - Lịch: nút "Choose date", placeholder MM/DD/YYYY, mở dưới ô và nằm trong `<main>`, focus vào 12/07/2026 (min), ngày trước min gạch + `aria-disabled`; → ↓ PageDown → 2027-01-15; Tab xoay Today → Clear → Previous month; Enter chọn → hidden `2027-01-15`, ô `01/15/2027`, focus về nút, nhãn "Change date, Friday, January 15, 2027"; Esc đóng; Alt+↓ trong ô mở; gõ `12/15/2027`, `2027-01-09`, `Dec 3, 2027` → ISO đúng, `13/45/2027` → rỗng (server báo "Please choose a start date."); click ngoài đóng list.
+  - axe (wcag2a/aa, 21a/aa, best-practice): 0 vi phạm khi list mở (quote, contact) và khi lịch mở; 375 hanoi + contact 0. (Lần chạy đầu: 1 moderate `region` cho list nằm trong `<body>` → sửa bằng `popupHost`.) Không chữ < 16 px trong ô/popup.
+  - 375 (`isMobile`, `hasTouch`, OS dark): không enhance, `select`/`input[type=date]` native, `color-scheme: light only`, `accent-color rgb(143,58,24)`, nền trắng, không tràn ngang.
+  - Tắt JS: `select` + `input[type=date]` native nguyên vẹn.
+  - Gửi thật 1 lần (quote Hanoi, chọn ngày bằng bàn phím trong lịch, budget bằng chuột): → "Your reference is XDJ-2026139"; meta `xdj_inquiry_start_date` = `2027-02-07` (YYYY-MM-DD), budget "Under $500"; bản ghi **xdj_inquiry #139** (private) + 1 email local `runtime/mail/xe-dich-journal/20261207-114229-*.eml` – dữ liệu test, ghi trong STATUS chờ người dùng dọn.
+- Ảnh: `quote-1280-select-open.png`, `quote-1280-select-open-flipped.png`, `quote-1280-calendar-open.png`, `contact-1280-select-open.png`, `quote-375-native.png`, `contact-375-native.png` (thư mục scratchpad của phiên, ngoài repo).
+- Hồi quy QA (Chrome, `--output` + `--reporter=line` ra scratchpad để không ghi đè báo cáo QA): `playwright.chrome.config.ts --grep-invert FORMS` **269 passed / 15 skipped / 0 failed** (4 khung hình, gồm common.spec, axe C-04, chữ ≥ 16 px C-01, bàn phím CR-01.3/C-04); cr01 (bỏ 3 test gửi hợp lệ) **26 passed / 4 skipped**; cr03 endpoint + "gửi NGAY" **2 passed** (fill ngày ISO vào ô text vẫn đúng); FORMS ca biên contact + quote (chỉ gửi sai, không bản ghi) ở 1280 **2 passed** (ngày quá khứ/quá 2 năm/sai định dạng vẫn ra lỗi server đúng). Không chạy: các test gửi hợp lệ + rate limit (tạo bản ghi), CR-02.
+- PHPCS (`source scripts/env.sh; "$WPP_PHP" vendor/bin/phpcs` toàn ruleset site): **exit 0**. `php -l includes/forms.php`: OK. `node --check form-controls.js`: OK.
+- `bash qa/scripts/check-php-log.sh xe-dich-journal`: **PASS** (sau mọi lượt test).
+
+### Còn lại / ghi chú
+
+- Bản tĩnh cần xuất lại (orchestrator) – trang contact + 6 destination có CSS inline + script mới.
+- Trang cache WP Super Cache (30 phút) chưa có script mới tới khi hết hạn hoặc người dùng xóa cache – Builder không bấm Delete Cache; đã test bằng URL có query.
+- Hai thay đổi JS (`popupHost`, `place()` theo offsetParent) nên đưa ngược vào bản mẫu AKD + `docs/form-controls-ux.md` (mục API) nếu các site khác cũng cần axe `region` sạch – không sửa AKD/doc trong lượt này.
+- "No preference" (option đầu value rỗng của Budget) được component coi là placeholder → chữ màu muted trên ô (7:1, vẫn đọc rõ); hành vi chung của component, không đổi.
+
 GATE: PASS
